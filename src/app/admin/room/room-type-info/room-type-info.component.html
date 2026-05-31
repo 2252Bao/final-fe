@@ -1,0 +1,195 @@
+<nb-card>
+  <nb-card-header class="header">
+    <button nbButton size="small" status="info" (click)="goBack()" class="btn-dec">
+      <nb-icon icon="arrow-back-outline"></nb-icon> Trở về
+    </button>
+
+ <button nbButton size="small" class="btn-dec" (click)="onSave()" *ngIf="mode !== 'view'">
+      <nb-icon icon="save" ></nb-icon> Lưu
+    </button>
+
+<ng-container *ngIf="mode !== 'add'">
+      <nb-select [(selected)]="status" [disabled]="mode === 'view'">
+        <nb-option value="Hoạt động">Hoạt động</nb-option>
+        <nb-option value="Tạm dừng">Tạm dừng</nb-option>
+      </nb-select>
+    </ng-container>
+
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="room-type-info">
+      <div class="info">
+        <div class="info-columns-5">
+          <!-- Cột hình ảnh -->
+          <div class="column column5">
+            <div class="image-preview">
+<div class="preview-container" (click)="images.length > 0 ? openImage(currentIndex) : null" 
+  style="width: 300px; height: 300px; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center;">
+  <ng-container *ngIf="images.length > 0; else noMainImage">
+    <img [src]="images[currentIndex]" alt="Tải ảnh" style="max-width: 100%; max-height: 100%;" />
+  </ng-container>
+  <ng-template #noMainImage>
+    <span style="color: #999; font-size: 18px;">Hãy tải ảnh</span>
+  </ng-template>
+</div>
+
+
+              <div class="thumbnail-bar">
+                <button class="nav-btn" (click)="prevThumbGroup()">⬅</button>
+                <div class="thumbnail-list">
+                  <img
+                    *ngFor="let img of visibleThumbnails; let i = index"
+                    [src]="img"
+                    [class.selected]="thumbStartIndex + i === currentIndex"
+                    (click)="selectImage(thumbStartIndex + i)"
+                  />
+                </div>
+                <button class="nav-btn" (click)="nextThumbGroup()">➡</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột thông tin -->
+  
+
+            <div class="column column1">
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Mã hạng phòng</label>
+            <input nbInput placeholder="Mã hạng phòng" [(ngModel)]="roomTypeCode" [readonly]="true" />
+            </div>
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Tên hạng phòng</label>
+              <input nbInput placeholder="Tên hạng phòng" [(ngModel)]="roomTypeName" [readonly]="mode === 'view'"/>
+            </div>
+          </div>
+          <!-- Cột mô tả -->
+          <div class="column column3">
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Mô tả</label>
+              <textarea
+              [readonly]="mode === 'view'"
+                nbInput
+                placeholder="Mô tả"
+                [(ngModel)]="description"
+                rows="6"
+                style="width: 200%; height: 250px;"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Cột upload ảnh -->
+            <div class="column column4" *ngIf="mode !== 'view'">
+          <div class="column column4">
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Hình ảnh</label>
+              <div class="image-list">
+                <div class="image-box" *ngFor="let img of images; let i = index">
+                  <img [src]="img" (click)="openImage(i + 1)" style="cursor: zoom-in;" />
+                 <button nbButton size="tiny" status="danger" (click)="removeImage(img)">X</button>
+                </div>
+
+                <input type="file" #fileInput (change)="onImageSelected($event)" accept="image/*" hidden />
+                <button nbButton size="small" status="info" (click)="fileInput.click()" class="btn-dec">
+                  <nb-icon icon="image"></nb-icon> Tải ảnh
+                </button>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẤT CẢ CÁC BẢNG -->
+    <div class="tables-section">
+      <!-- Bảng giá -->
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>Bảng giá chi tiết</nb-card-header>
+          <nb-card-body>
+            <ng2-smart-table [settings]="priceTableSettings" [source]="priceTableSource" (editConfirm)="onEditConfirm($event)">
+            </ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <!-- Bảng tiện nghi -->
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>Tiện nghi</nb-card-header>
+          <nb-card-body>
+            <ng2-smart-table [settings]="amenityTableSettings" [source]="amenityTableSource"
+              (createConfirm)="onAmenityAdd($event)"
+              (editConfirm)="onAmenityEdit($event)"
+              (deleteConfirm)="onAmenityDelete($event)">
+            </ng2-smart-table>
+            <div class="summary-row">
+        Tổng tiện nghi: {{ getTotalAmenities() }}
+      </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <!-- Bảng sức chứa -->
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>Bảng sức chứa chi tiết</nb-card-header>
+          <nb-card-body>
+            <ng2-smart-table [settings]="capacityTableSettings" [source]="capacityTableSource"
+              (editConfirm)="onCapacityEdit($event)">
+            </ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>
+            Tài sản trong phòng
+      
+            <button style="margin-left: 10px;" nbButton size="small" status="info" (click)="viewAllAssetImages()" class="btn-dec" [disabled]="!selectedAsset">
+              <nb-icon icon="image-outline"></nb-icon> Xem ảnh tài sản
+            </button>
+      
+            <!-- <button nbButton 
+        size="small" 
+        status="primary" 
+        class="btn-dec"
+        (click)="assetFileInput.click()"
+        *ngIf="selectedAsset?.name"
+        style="margin-left: 10px;">
+  <nb-icon icon="upload-outline"></nb-icon> TẢI ẢNH CHO TÀI SẢN ĐÃ CHỌN
+</button> -->
+
+      
+            <input
+              type="file"
+              #assetFileInput
+              (change)="onAssetImageSelected($event)"
+              accept="image/*"
+              multiple
+              hidden
+            />
+          </nb-card-header>
+      
+          <nb-card-body>
+            <ng2-smart-table
+              [settings]="assetTableSettings"
+              [source]="assetTableSource"
+              (userRowSelect)="onAssetRowSelect($event)"
+              (createConfirm)="onAssetAdd($event)"
+              (deleteConfirm)="onAssetDelete($event)">
+            </ng2-smart-table>
+            <div class="summary-row">
+        Tổng tài sản: {{ getTotalAssets() }}
+      </div>
+
+          </nb-card-body>
+        </nb-card>
+      </div>
+      
+      
+    </div>      
+  </nb-card-body>
+</nb-card>

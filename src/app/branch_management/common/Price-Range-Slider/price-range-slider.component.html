@@ -1,0 +1,78 @@
+<div class="range-slider-container">
+    <div class="slider-wrapper">
+      <div class="slider-track"></div>
+      <div
+        class="slider-range"
+        [style.left.%]="getMinPercent()"
+        [style.width.%]="getRangePercent()"></div>
+  
+      <!-- Tooltip Min -->
+      <div class="thumb-wrapper" [style.left.%]="getMinPercent()" *ngIf="draggingMin">
+        <div class="tooltip">{{ formatVND(valueMin) }}</div>
+      </div>
+  
+      <input
+        type="range"
+        class="range range-min"
+        [min]="min"
+        [max]="max"
+        [(ngModel)]="valueMin"
+        (input)="onMinChange($event)"
+        (mousedown)="draggingMin = true"
+        (mouseup)="draggingMin = false"
+        (touchstart)="draggingMin = true"
+        (touchend)="draggingMin = false"
+      />
+  
+      <!-- Tooltip Max -->
+      <div class="thumb-wrapper" [style.left.%]="getMaxPercent()" *ngIf="draggingMax">
+        <div class="tooltip">{{ formatVND(valueMax) }}</div>
+      </div>
+  
+      <input
+        type="range"
+        class="range range-max"
+        [min]="min"
+        [max]="max"
+        [(ngModel)]="valueMax"
+        (input)="onMaxChange($event)"
+        (mousedown)="draggingMax = true"
+        (mouseup)="draggingMax = false"
+        (touchstart)="draggingMax = true"
+        (touchend)="draggingMax = false"
+      />
+    </div>
+  
+    <div class="range-values">
+      <div class="value-box">
+        <input
+          class="input-box"
+          type="number"
+          [min]="min"
+          [max]="max"
+          pattern="[0-9]*"
+          [(ngModel)]="valueMin"
+          (keydown)="allowOnlyNumbers($event)"
+          (change)="onMinChange({ target: { value: valueMin } })"
+        />
+        <!-- <span class="currency">đ</span> -->
+      </div>
+  
+      <!-- <span class="separator">–</span> -->
+  
+      <div class="value-box">
+        <input
+          class="input-box"
+          type="number"
+          [min]="min"
+          [max]="max"
+          pattern="[0-9]*"
+          [(ngModel)]="valueMax"
+          (keydown)="allowOnlyNumbers($event)"
+          (change)="onMaxChange({ target: { value: valueMax } })"
+        />
+        <!-- <span class="currency">đ</span> -->
+      </div>
+    </div>
+  </div>
+  

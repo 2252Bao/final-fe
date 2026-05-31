@@ -1,0 +1,28 @@
+<nb-card>
+  <nb-card-header>Custom Pagination UI</nb-card-header>
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+
+    <!-- Custom pagination -->
+    <div class="d-flex align-items-center justify-content-end mt-4 flex-wrap gap-2">
+      <!-- Số dòng mỗi trang -->
+      <nb-select [(selected)]="perPage" (selectedChange)="onChangePerPage($event)" size="small">
+        <nb-option [value]="10">10</nb-option>
+        <nb-option [value]="20">20</nb-option>
+        <nb-option [value]="50">50</nb-option>
+        <nb-option [value]="100">100</nb-option>
+      </nb-select>
+      <span>items per page</span>
+
+      <!-- Dropdown chọn trang -->
+      <nb-select [(selected)]="currentPage" (selectedChange)="onChangePage($event)" size="small">
+        <nb-option *ngFor="let page of pageList" [value]="page">{{ page }}</nb-option>
+      </nb-select>
+      <span>of {{ totalPages }} pages</span>
+
+      <!-- Điều hướng -->
+      <button nbButton size="small" (click)="prevPage()" [disabled]="currentPage === 1">‹</button>
+      <button nbButton size="small" (click)="nextPage()" [disabled]="currentPage === totalPages">›</button>
+    </div>
+  </nb-card-body>
+</nb-card>

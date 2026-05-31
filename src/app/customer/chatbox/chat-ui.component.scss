@@ -1,0 +1,116 @@
+.chat-shell {
+  height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .title {
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .meta {
+    margin-top: 6px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+
+    .code {
+      opacity: 0.8;
+    }
+
+    .status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .st-ai {
+      background: rgba(0, 214, 143, 0.15);
+    }
+
+    .st-wait {
+      background: rgba(255, 170, 0, 0.18);
+    }
+
+    .st-handling {
+      background: rgba(51, 102, 255, 0.18);
+    }
+  }
+}
+
+.chat-body {
+  flex: 1;
+  overflow: hidden;
+
+  nb-chat {
+    height: 100%;
+  }
+
+  .typing {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}
+
+/* ✅ input bar dưới cùng */
+.chat-footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+
+  .chat-textbox {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(143, 155, 179, 0.4);
+    padding: 0 12px;
+    outline: none;
+  }
+
+  .chat-textbox:disabled {
+    opacity: 0.7;
+  }
+}
+
+/* title employee */
+.chat-header .meta2 {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.chat-header .emp {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.06);
+}
+
+/* ====== custom bubble colors ======
+   Nebular chat bubble thường nằm trong .message-content (tùy version).
+   Dùng ::ng-deep để override style bên trong nb-chat-message
+*/
+::ng-deep nb-chat-message.custom-message.msg-customer .message-content {
+  background: #e8f5e9 !important; /* xanh nhạt */
+}
+
+::ng-deep nb-chat-message.custom-message.msg-ai .message-content {
+  background: #e3f2fd !important; /* xanh dương nhạt */
+}
+
+::ng-deep nb-chat-message.custom-message.msg-employee .message-content {
+  background: #fff3e0 !important; /* cam nhạt */
+}
+
+::ng-deep nb-chat-message.custom-message.msg-unknown .message-content {
+  background: #f5f5f5 !important;
+}
+

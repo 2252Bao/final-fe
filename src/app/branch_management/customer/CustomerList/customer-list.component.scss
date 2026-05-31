@@ -1,0 +1,50 @@
+/* ✅ Wrapper cho scroll ngang */
+.table-scroll-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* ✅ Không cho bảng xuống dòng và luôn chiếm đủ chiều rộng */
+::ng-deep ng2-smart-table table {
+  white-space: nowrap;
+ // table-layout: auto;
+
+  
+}
+
+/* ✅ Ngăn toàn trang bị scroll ngang */
+html, body, nb-layout {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Các style phụ */
+::ng-deep ng2-smart-table tbody tr.selected {
+  background-color: nb-theme(menu-color-hover) !important;
+}
+
+::ng-deep .ng2-smart-page-item.page-item.active .ng2-smart-page-link {
+  background-color: nb-theme(menu-color) !important;
+  color: white !important;
+}
+
+::ng-deep ng2-smart-table a.ng2-smart-sort-link {
+  color: nb-theme(menu-color) !important;
+}
+
+.border-danger {
+  border: 1px solid red !important;
+}
+
+.ng2-smart-titles .required-column::after {
+  content: ' *';
+  color: red;
+}
+
+::ng-deep td.ng2-smart-actions {
+  width: 180px !important;
+  max-width: 180px !important;
+  padding: 0 !important;
+  text-align: center;
+}
+

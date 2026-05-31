@@ -1,0 +1,17 @@
+<nb-card>
+    <nb-card-header style="display: flex; justify-content: space-between; align-items: center;">
+      <h5 style="margin: 0;">📄 Danh sách hóa đơn</h5>
+      <button nbButton status="info" (click)="viewInvoice()" size="small">
+        🧾 Xem hóa đơn
+      </button>
+    </nb-card-header>
+  
+    <nb-card-body>
+      <div class="col-md-12" style="overflow-x: auto;">
+        <div class="smart-table-container" style="width: 2000px;">
+          <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+  

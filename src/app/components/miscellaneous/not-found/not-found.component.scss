@@ -1,0 +1,29 @@
+.not-found-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  max-width: 100%; // Cho phép mở rộng ra
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  white-space: normal; // Cho phép xuống dòng nếu cần
+  word-break: break-word; // Ngắt từ nếu dài quá
+}
+
+.sub-title {
+  font-size: 14px;
+  color: #666;
+  max-width: 100%;
+  margin-bottom: 2rem;
+}
+
+.home-button {
+  font-weight: bold;
+  min-width: 200px;
+}

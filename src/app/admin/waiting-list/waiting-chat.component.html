@@ -1,0 +1,74 @@
+<nb-card class="chat-shell">
+  <nb-card-header class="chat-header">
+   <div class="left">
+  <!-- 🔥 TIÊU ĐỀ CHÍNH -->
+  <div class="title">
+    👤 {{ customerName }}
+  </div>
+
+  <!-- thông tin phụ -->
+  <div class="meta">
+    <span class="code">ChatBox: {{ chatBox.ChatBoxCode || chatBoxCode }}</span>
+    <span class="status" [ngClass]="statusClass">{{ statusLabel }}</span>
+  </div>
+</div>
+
+
+    <div class="right">
+      <!-- ✅ chỉ hiện khi HANDLING -->
+      <button
+        *ngIf="chatBox.Status === 'HANDLING'"
+        nbButton
+        size="tiny"
+        status="success"
+        (click)="completeSupport()"
+        [disabled]="isTyping"
+      >
+        Hoàn tất
+      </button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body class="chat-body">
+    <nb-chat title=" " size="giant">
+      <nb-chat-message
+        *ngFor="let m of messages"
+        [message]="m.text"
+        [reply]="m.reply"
+        [sender]="m.sender"
+        [date]="m.date"
+        [type]="m.type"
+        [files]="m.files"
+      >
+      </nb-chat-message>
+    </nb-chat>
+
+    <div class="typing" *ngIf="isTyping">Đang xử lý…</div>
+  </nb-card-body>
+
+  <nb-card-footer class="chat-footer">
+    <button nbButton size="small" status="primary" (click)="triggerUpload()" [disabled]="isTyping">
+      🖼️
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      style="display:none"
+      (change)="onFilePicked($event)"
+    />
+
+    <input
+      class="chat-textbox"
+      [(ngModel)]="draft"
+      (keydown.enter)="sendText()"
+      [disabled]="isTyping"
+      placeholder="Nhắn khách đi fen..."
+    />
+
+    <button nbButton size="small" status="success" (click)="sendText()" [disabled]="isTyping || !draft.trim()">
+      Gửi
+    </button>
+  </nb-card-footer>
+</nb-card>

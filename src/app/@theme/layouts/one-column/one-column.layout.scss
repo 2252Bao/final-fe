@@ -1,0 +1,26 @@
+@import '../../styles/themes';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import '@nebular/theme/styles/global/breakpoints';
+
+@include nb-install-component() {
+  .menu-sidebar ::ng-deep .scrollable {
+    padding-top: nb-theme(layout-padding-top);
+  }
+}
+::ng-deep nb-layout-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden; // tránh scroll ngang nếu nội dung con quá lớn
+}
+::ng-deep nb-card {
+  max-width: 100%;
+  overflow-x: auto;
+}
+html, body, nb-layout {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}

@@ -1,0 +1,19 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-card {
+  width: 400px;
+  text-align: center;
+  position: relative;
+}
+
+.logo-img {
+  height: 40px;
+  position: absolute;
+  right: 20px;
+  top: 10px;
+}

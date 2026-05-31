@@ -1,0 +1,76 @@
+<nb-card>
+  <nb-card-header style="display: flex; flex-direction: column; gap: 8px;">
+    <h5 style="margin: 0;">Chi tiết chi nhánh</h5>
+  </nb-card-header>
+
+  <nb-card-body>
+
+    <!-- 📷 ẢNH CHI NHÁNH -->
+    <nb-card class="mt-3">
+      <nb-card-header>Ảnh chi nhánh</nb-card-header>
+      <nb-card-body>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+          <img [src]="images[currentIndex]" (click)="openImage(currentIndex)"
+            style="width: 420px; max-width: 100%; border-radius: 12px; cursor: zoom-in;" />
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;">
+            <button nbButton size="tiny" (click)="prevThumbGroup()">⬅</button>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+              <img *ngFor="let img of visibleThumbnails; let i = index" [src]="img"
+                (click)="selectImage(thumbStartIndex + i)"
+                [style.border]="thumbStartIndex + i === currentIndex ? '2px solid #3366FF' : '1px solid #ccc'"
+                style="width: 80px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;" />
+            </div>
+            <button nbButton size="tiny" (click)="nextThumbGroup()">➡</button>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+
+    <!-- 🏨 THÔNG TIN CHI NHÁNH -->
+    <div class="row" style="gap: 24px; display: flex; flex-wrap: wrap; margin-top: 24px;">
+      <div style="flex: 1 1 45%;">
+        <label>Mã chi nhánh</label>
+        <input nbInput fullWidth [value]="branch.branchCode" readonly />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Tên chi nhánh</label>
+        <input nbInput fullWidth [value]="branch.branchName" readonly />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Loại khách sạn</label>
+        <nb-select fullWidth [selected]="branch.hotelType" disabled>
+          <nb-option *ngFor="let type of hotelTypes" [value]="type">{{ type }}</nb-option>
+        </nb-select>
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Số điện thoại</label>
+        <input nbInput fullWidth [value]="branch.phoneNumber" readonly />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Email</label>
+        <input nbInput fullWidth [value]="branch.email" readonly />
+      </div>
+      <div style="flex: 1 1 100%;">
+        <label>Địa chỉ</label>
+        <input nbInput fullWidth readonly [value]="branch.address"
+          style="cursor: default; color: inherit; text-decoration: none;" />
+      </div>
+      <div style="flex: 1 1 100%;">
+        <label>Mô tả</label>
+        <textarea nbInput fullWidth rows="4" [value]="branch.description" readonly></textarea>
+      </div>
+    </div>
+
+    <!-- ⭐ ĐÁNH GIÁ -->
+    <nb-card class="mt-4">
+      <nb-card-header>Đánh giá của khách hàng</nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table [settings]="reviewTableSettings" [source]="reviewTableSource"></ng2-smart-table>
+        <div style="margin-top: 16px; text-align: right;">
+          <strong>Tổng số sao trung bình: </strong> {{ branch.rating }} ⭐
+        </div>
+      </nb-card-body>
+    </nb-card>
+
+  </nb-card-body>
+</nb-card>

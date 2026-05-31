@@ -1,0 +1,69 @@
+:host {
+    display: block;
+  }
+  
+  @import '../../../@theme/styles/themes';
+  
+  @include nb-install-component() {
+    nb-card {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  
+  /* Khoảng cách giữa nhận phòng và trả phòng */
+  ::ng-deep .booking-date-time-row {
+    display: flex;
+    gap: 40px; // khoảng cách ngang giữa 2 filter
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-top: 1.5rem;
+  }
+  
+  /* Các style khác giữ nguyên */
+  ::ng-deep ng2-smart-table tbody tr.selected {
+    background-color: var(--menu-color) !important;
+    color: #ffffff;
+  }
+  
+  ::ng-deep ng2-smart-table tbody tr.selected div,
+  ::ng-deep ng2-smart-table tbody tr.selected a {
+    color: #ffffff !important;
+  }
+  
+  ::ng-deep ng2-smart-table a.ng2-smart-sort-link {
+    color: var(--menu-color) !important;
+  }
+  
+  ::ng-deep button[nbButton] {
+    background-color: var(--menu-color) !important;
+    border-color: var(--menu-color) !important;
+    color: #fff !important;
+  
+    nb-icon {
+      color: #fff !important;
+      margin-right: 4px;
+    }
+  
+    &:hover {
+      box-shadow: 0 0 10px var(--menu-color), 0 0 20px var(--menu-color);
+      opacity: 0.95;
+    }
+  }
+  
+  ::ng-deep button[nbButton]:disabled {
+    background-color: #ccc !important;
+    border-color: #ccc !important;
+    color: #666 !important;
+    opacity: 0.6 !important;
+    pointer-events: none !important;
+  
+    nb-icon {
+      color: #999 !important;
+    }
+  
+    &:hover {
+      box-shadow: none !important;
+      opacity: 0.6 !important;
+    }
+  }
+  

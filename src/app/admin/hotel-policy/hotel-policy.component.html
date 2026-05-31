@@ -1,0 +1,49 @@
+<nb-card *ngIf="!isLoading">
+  <nb-card-header class="d-flex justify-content-between align-items-center">
+    <div class="font-weight-bold" style="font-size: 18px;">🎛️ Điều chỉnh chính sách khách sạn</div>
+    <div>
+   
+      <button nbButton status="success" size="small" (click)="onSave()">💾 Lưu</button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body *ngIf="policy">
+    <div class="row" style="display: flex; flex-wrap: wrap; gap: 24px;">
+      <div style="flex: 1 1 45%;">
+        <label>Check-in từ (giờ)</label>
+        <input nbInput fullWidth [(ngModel)]="policy.checkInStartHour" type="number" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Check-out trước (giờ)</label>
+        <input nbInput fullWidth [(ngModel)]="policy.checkOutDeadlineHour" type="number" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Nhận phòng sớm (giờ, tính 1 ngày)</label>
+        <input nbInput fullWidth [(ngModel)]="policy.earlyCheckInHoursAsOneDay" type="number" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Phụ thu check-in sớm (VNĐ/giờ)</label>
+        <input nbInput fullWidth [(ngModel)]="policy.earlyCheckInFeePerHour" type="number" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Trả phòng trễ (giờ, tính 1 ngày)</label>
+        <input nbInput fullWidth [(ngModel)]="policy.lateCheckOutHoursAsOneDay" type="number" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Phụ thu check-out trễ (VNĐ/giờ)</label>
+        <input nbInput fullWidth [(ngModel)]="policy.lateCheckOutFeePerHour" type="number" />
+      </div>
+      <div style="flex: 1 1 100%;">
+        <label>Chính sách chung</label>
+        <textarea nbInput fullWidth rows="10" [(ngModel)]="policy.settingName"></textarea>
+      </div>
+      <div style="flex: 1 1 100%;">
+        <!-- <label>Hoạt động</label> -->
+        <nb-toggle [(ngModel)]="policy.active"></nb-toggle>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+<nb-card *ngIf="isLoading">
+  <nb-card-body>🔄 Đang tải dữ liệu chính sách...</nb-card-body>
+</nb-card>

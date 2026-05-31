@@ -1,0 +1,27 @@
+<nb-card>
+    <nb-card-header>Duyệt tạo phòng</nb-card-header>
+    <nb-card-body>
+      <div class="d-flex justify-between align-center flex-wrap mb-3">
+        <div>
+          <button nbButton status="success" size="small" class="mr-2"
+                  (click)="approveRequest()"
+                  [disabled]="!selectedRow || selectedRow.approvalStatus !== 'pending'">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon> Duyệt phiếu
+          </button>
+  
+          <button nbButton status="danger" size="small"
+                  (click)="rejectRequest()"
+                  [disabled]="!selectedRow || selectedRow.approvalStatus !== 'pending'">
+            <nb-icon icon="close-circle-outline"></nb-icon> Từ chối phiếu
+          </button>
+        </div>
+      </div>
+  
+      <ng2-smart-table
+        [settings]="settings"
+        [source]="source"
+        (userRowSelect)="onRowSelect($event)">
+      </ng2-smart-table>
+    </nb-card-body>
+  </nb-card>
+  

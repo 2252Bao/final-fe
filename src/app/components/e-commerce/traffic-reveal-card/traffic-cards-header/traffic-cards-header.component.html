@@ -1,0 +1,34 @@
+<nb-card-header class="header-container">
+  <div class="left-group">
+    <span>{{ title }}</span> <!-- 🌟 Thay cứng "Doanh thu" bằng {{ title }} -->
+  </div>
+
+  <div class="right-group">
+    <!-- phần select giữ nguyên -->
+    <nb-select style="margin-left: 10px; width: 180px;" [(selected)]="type" (selectedChange)="changePeriod($event)" class="select-type">
+      <nb-option *ngFor="let item of types" [value]="item.value">
+        {{ item.text }}
+      </nb-option>
+    </nb-select>
+
+    <nb-select *ngIf="type === 'day'"
+               [(selected)]="selectedMonth"
+               (selectedChange)="changeMonth($event)"
+               class="select-month"
+               style="margin-left: 10px; width: 150px;">
+      <nb-option *ngFor="let month of months" [value]="month.value">
+        {{ month.text }}
+      </nb-option>
+    </nb-select>
+
+    <nb-select *ngIf="type === 'day' || type === 'month'"
+               [(selected)]="selectedYear"
+               (selectedChange)="changeYear($event)"
+               class="select-year"
+               style="margin-left: 10px; width: 170px;">
+      <nb-option *ngFor="let year of years" [value]="year.value">
+        {{ year.text }}
+      </nb-option>
+    </nb-select>
+  </div>
+</nb-card-header>

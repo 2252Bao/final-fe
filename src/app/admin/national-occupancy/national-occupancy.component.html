@@ -1,0 +1,201 @@
+<nb-card>
+  <nb-card-header class="header">
+    <div class="header-left">
+      <div class="title">Tỉ lệ lấp đầy phòng các khách sạn trên cả nước</div>
+      <div class="sub">Tổng hợp theo mùa, theo tháng và dự đoán chi tiết theo ngày</div>
+    </div>
+
+    <div class="header-right">
+      <!-- ✅ chọn kiểu -->
+      <div class="branch-select">
+        <label>Chọn theo</label>
+        <nb-select
+          [(selected)]="selectMode"
+          size="small"
+          (selectedChange)="onModeChanged($event)"
+        >
+          <nb-option value="BRANCH">Chi nhánh</nb-option>
+          <nb-option value="PROVINCE">Tỉnh/Thành</nb-option>
+        </nb-select>
+      </div>
+
+      <!-- ✅ chọn giá trị theo kiểu -->
+      <div class="branch-select">
+        <label>{{ selectMode === 'BRANCH' ? 'Chi nhánh' : 'Tỉnh/Thành' }}</label>
+
+        <!-- PROVINCE -->
+        <nb-select
+          *ngIf="selectMode === 'PROVINCE'"
+          [(selected)]="branch"
+          size="small"
+          (selectedChange)="onTargetChanged($event)"
+        >
+          <nb-option *ngFor="let p of provinces" [value]="p.code">
+            {{ p.name }}
+          </nb-option>
+        </nb-select>
+
+        <!-- BRANCH -->
+        <nb-select
+          *ngIf="selectMode === 'BRANCH'"
+          [(selected)]="branch"
+          size="small"
+          [disabled]="loadingBranches || branches.length === 0"
+          (selectedChange)="onTargetChanged($event)"
+        >
+          <nb-option *ngFor="let b of branches" [value]="b.code">
+            {{ b.name }} ({{ b.code }})
+          </nb-option>
+        </nb-select>
+      </div>
+
+      <button nbButton status="primary" size="small" (click)="refreshAll()" [disabled]="loadingAll">
+        <nb-icon icon="refresh-outline"></nb-icon>
+        Cập nhật
+      </button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <!-- ===== VÙNG 1: 4 MÙA ===== -->
+    <nb-card class="zone">
+      <nb-card-header class="zone-header">
+        <div class="zone-title">
+          <nb-icon icon="grid-outline"></nb-icon>
+          Tổng quan theo 4 mùa
+        </div>
+        <div class="zone-hint">
+          Khu vực: <b>{{ targetLabel }}</b>
+        </div>
+      </nb-card-header>
+
+      <nb-card-body>
+        <div class="loading" *ngIf="loadingSeason">
+          <nb-spinner size="medium"></nb-spinner>
+          <div class="loading-text">Đang tải dữ liệu 4 mùa...</div>
+        </div>
+
+        <div class="season-grid" *ngIf="!loadingSeason">
+          <div class="season-tile" *ngFor="let s of seasonStats" [ngClass]="s.status">
+            <div class="tile-top">
+              <div class="tile-name">{{ s.name }}</div>
+              <nb-icon icon="activity-outline"></nb-icon>
+            </div>
+
+            <div class="tile-value">{{ s.percent | number:'1.0-2' }}%</div>
+
+            <div class="tile-bottom">
+              <span class="pill" [ngClass]="s.status">{{ s.label }}</span>
+              <nb-progress-bar [value]="s.percent" [status]="s.status"></nb-progress-bar>
+            </div>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+
+    <!-- ===== VÙNG 2: 12 THÁNG ===== -->
+    <nb-card class="zone">
+      <nb-card-header class="zone-header">
+        <div class="zone-title">
+          <nb-icon icon="bar-chart-outline"></nb-icon>
+          Biểu đồ theo 12 tháng
+        </div>
+        <div class="zone-hint">Day cố định: <b>15</b> • Season tự theo tháng</div>
+      </nb-card-header>
+
+      <nb-card-body>
+        <div class="loading" *ngIf="loadingMonth">
+          <nb-spinner size="medium"></nb-spinner>
+          <div class="loading-text">Đang dựng biểu đồ 12 tháng...</div>
+        </div>
+
+        <div class="month-chart" *ngIf="!loadingMonth">
+          <div class="bar" *ngFor="let m of monthStats">
+            <div class="bar-top">
+              <span class="bar-percent" [class.hide]="m.percent < 12">
+                {{ m.percent | number:'1.0-0' }}%
+              </span>
+            </div>
+
+            <div
+              class="bar-fill"
+              [ngClass]="m.status"
+              [style.height.%]="m.percent"
+              [title]="'Tháng ' + m.month + ' (' + m.seasonName + '): ' + (m.percent | number:'1.0-2') + '%'"
+            ></div>
+
+            <div class="bar-label">T{{ m.month }}</div>
+          </div>
+        </div>
+
+        <div class="month-legend" *ngIf="!loadingMonth">
+          <span class="dot success"></span> Cao
+          <span class="dot warning"></span> Trung bình
+          <span class="dot danger"></span> Thấp
+        </div>
+      </nb-card-body>
+    </nb-card>
+
+    <!-- ===== VÙNG 3: DỰ ĐOÁN CHI TIẾT ===== -->
+    <nb-card class="zone">
+      <nb-card-header class="zone-header">
+        <div class="zone-title">
+          <nb-icon icon="calendar-outline"></nb-icon>
+          Dự đoán chi tiết theo ngày
+        </div>
+        <div class="zone-hint">
+          Mùa: <b>{{ detailSeasonName }}</b>
+        </div>
+      </nb-card-header>
+
+      <nb-card-body>
+        <div class="detail-form">
+          <div class="field">
+            <label>Tháng</label>
+            <input nbInput type="number" min="1" max="12" [(ngModel)]="detail.Month" />
+          </div>
+
+          <div class="field">
+            <label>Ngày</label>
+            <input nbInput type="number" min="1" max="31" [(ngModel)]="detail.Day" />
+          </div>
+
+          <div class="detail-actions">
+            <button nbButton status="primary" (click)="onPredictDetail()" [disabled]="loadingDetail">
+              <nb-icon icon="activity-outline"></nb-icon>
+              Dự đoán
+            </button>
+
+            <button nbButton status="basic" (click)="resetDetail()" [disabled]="loadingDetail">
+              <nb-icon icon="refresh-outline"></nb-icon>
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="loading" *ngIf="loadingDetail">
+          <nb-spinner size="medium"></nb-spinner>
+          <div class="loading-text">Đang dự đoán theo ngày...</div>
+        </div>
+
+        <div class="detail-result" *ngIf="detailResult && !loadingDetail">
+          <div class="detail-left">
+            <div class="big-percent">{{ detailPercent | number:'1.0-2' }}%</div>
+            <div class="big-line">
+              Mức độ lấp đầy:
+              <span class="pill" [ngClass]="detailLevelStatus">{{ detailLevelLabel }}</span>
+            </div>
+            <div class="meta">
+              <b>{{ targetLabel }}</b> • {{ detail.Day }}/{{ detail.Month }} • {{ detailSeasonName }}
+            </div>
+          </div>
+
+          <div class="detail-right">
+            <nb-progress-bar [value]="detailPercent" [status]="detailLevelStatus"></nb-progress-bar>
+            <div class="note">Hiển thị tỷ lệ (0–100%). Không hiển thị request/response.</div>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </nb-card-body>
+</nb-card>

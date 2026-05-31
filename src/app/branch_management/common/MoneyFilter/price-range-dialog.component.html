@@ -1,0 +1,14 @@
+<div class="price-range-wrapper">
+    <ngx-price-range-slider
+      [min]="min"
+      [max]="max"
+      [(valueMin)]="valueMin"
+      [(valueMax)]="valueMax">
+    </ngx-price-range-slider>
+  
+    <div class="action-buttons">
+      <button nbButton status="danger" size="small" (click)="onCancel()">Hủy</button>
+      <button nbButton status="primary" size="small" (click)="onConfirm()">OK</button>
+    </div>
+  </div>
+  

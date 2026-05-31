@@ -1,0 +1,82 @@
+<div class="filter-bar" style="min-width: 2000px;">
+  <div class="filter-group-left">
+    <div class="filter-item">
+      <label>Khu vực</label>
+      <nb-select [(selected)]="selectedArea">
+        <nb-option value="Tất cả">Tất cả</nb-option>
+        <nb-option *ngFor="let area of getUniqueValues('areaName')" [value]="area">{{ area }}</nb-option>
+      </nb-select>
+    </div>
+    <div class="filter-item">
+      <label>Hạng phòng</label>
+      <nb-select [(selected)]="selectedRoomType">
+        <nb-option value="">Tất cả</nb-option>
+        <nb-option *ngFor="let type of getUniqueValues('roomTypeName')" [value]="type">{{ type }}</nb-option>
+      </nb-select>
+    </div>
+    <div class="filter-item">
+      <label>Trạng thái</label>
+      <nb-select [(selected)]="selectedStatus">
+        <nb-option value="Tất cả">Tất cả</nb-option>
+        <nb-option *ngFor="let status of getUniqueValues('roomStatus')" [value]="status">{{ status }}</nb-option>
+      </nb-select>
+    </div>
+  </div>
+
+  <div class="filter-group-right">
+    <div class="filter-item">
+      <label>Giá ngày</label>
+      <ngx-price-range-slider
+        [min]="0"
+        [max]="maxPriceDay"
+        [(valueMin)]="filterPriceDayMin"
+        [(valueMax)]="filterPriceDayMax">
+      </ngx-price-range-slider>
+    </div>
+  </div>
+</div>
+
+<div *ngFor="let floor of getFloors()" class="floor-section">
+  <h3 class="floor-title">{{ floor }}</h3>
+  <div class="room-grid">
+    <div
+      class="room-card"
+      *ngFor="let room of getRoomsByFloor(floor)"
+      [class.selected]="room.roomCode === selectedRoomCode"
+      (click)="selectRoom(room)"
+    >
+      <div class="room-header">
+        <span>{{ room.roomTypeName }}</span>
+        <span>{{ room.roomName }}</span>
+      </div>
+
+      <div class="price">
+        <div class="price-original">
+          <span class="text-original">{{ room.originalPrice | number }}đ / Ngày</span>
+          <span class="price-change" [ngClass]="getPriceChangeClass(room)">
+            {{ getPriceChange(room) }}
+          </span>
+        </div>
+        <div class="price-listed">
+          <span class="text-listed">{{ room.listedPrice | number }}đ / Ngày</span>
+        </div>
+      </div>
+
+      <div class="room-info">
+        <div>📐 {{ room.area }} m²</div>
+        <div>👤 {{ room.sPeople }} người (chuẩn)</div>
+        <div>👥 {{ room.mPeople }} người (tối đa)</div>
+      </div>
+
+      <div class="status" [ngStyle]="{ 'background-color': getStatusColor(room.roomStatus) }">
+        {{ room.roomStatus }}
+      </div>
+
+      <!-- <div class="text-center mt-2">
+        <button nbButton size="tiny" status="info" (click)="viewRoomTypeInfo(room); $event.stopPropagation()">
+          Xem hạng phòng
+        </button>
+      </div> -->
+    </div>
+  </div>
+</div>

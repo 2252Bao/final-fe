@@ -1,0 +1,181 @@
+<nb-card class="wl-shell">
+  <nb-card-header class="wl-header">
+    <div class="left">
+      <div class="title">💬 Danh sách chat</div>
+      <div class="sub">
+        Waiting: {{ waitingCount }} • Handling: {{ handlingCount }} • Tất cả: {{ allCount }}
+      </div>
+      <div class="sub" style="opacity:.8; margin-top:4px;">
+        NV: <b>{{ employeeName || employeeCode || '---' }}</b>
+      </div>
+    </div>
+
+    <div class="right" style="display:flex; gap:8px; align-items:center;">
+      <input
+        nbInput
+        fullWidth
+        placeholder="Search CustomerCode (vd: CUS001)"
+        [(ngModel)]="searchCustomerCode"
+        (keydown.enter)="onSearch()"
+        [disabled]="isLoading"
+        style="width: 260px;"
+      />
+
+      <button nbButton size="tiny" status="primary" (click)="onSearch()" [disabled]="isLoading">
+        Search
+      </button>
+
+      <button nbButton size="tiny" status="basic" (click)="onClear()" [disabled]="isLoading">
+        Clear
+      </button>
+
+      <button nbButton size="tiny" status="info" (click)="loadChatBoxes()" [disabled]="isLoading">
+        Reload
+      </button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body class="wl-body">
+    <div *ngIf="isLoading" style="padding: 10px 0;">Đang tải dữ liệu...</div>
+
+    <nb-tabset>
+      <!-- TAB 1: WAITING -->
+      <nb-tab [tabTitle]="'Chờ nhân viên (' + waitingCount + ')'">
+        <div class="wl-list">
+          <div class="wl-item" *ngFor="let it of waitingItems" (click)="onPick(it)">
+            <div class="top">
+              <div class="codes">
+                <div class="code">
+                  <b>{{ displayName(it) }}</b>
+                </div>
+                <div class="code2">
+                  CustomerCode: {{ it.CustomerCode }} • ChatBox: {{ it.ChatBoxCode }}
+                </div>
+              </div>
+
+              <div class="meta">
+                <span class="status" [ngClass]="getStatusClass(it.Status)">
+                  {{ getStatusLabel(it.Status) }}
+                </span>
+                <span class="time">{{ timeText(it.LastMessageTime) }}</span>
+              </div>
+            </div>
+
+            <div class="bottom">
+              <div class="last" *ngIf="it.LastMessageText; else noLast1">{{ it.LastMessageText }}</div>
+              <ng-template #noLast1>
+                <div class="last" style="opacity:.6;">(Chưa có last message)</div>
+              </ng-template>
+
+              <nb-badge
+                *ngIf="it.UnreadCount > 0"
+                [text]="it.UnreadCount"
+                status="danger"
+                position="top right"
+                class="badge"
+              ></nb-badge>
+            </div>
+          </div>
+
+          <div class="empty" *ngIf="!isLoading && waitingItems.length === 0">
+            Không có chat nào đang chờ 😌
+          </div>
+        </div>
+      </nb-tab>
+
+      <!-- TAB 2: HANDLING -->
+      <nb-tab [tabTitle]="'Đang hỗ trợ (' + handlingCount + ')'">
+        <div class="wl-list">
+          <div class="wl-item" *ngFor="let it of handlingItems" (click)="onPick(it)">
+            <div class="top">
+              <div class="codes">
+                <div class="code">
+                  <b>{{ displayName(it) }}</b>
+                </div>
+                <div class="code2">
+                  CustomerCode: {{ it.CustomerCode }} • ChatBox: {{ it.ChatBoxCode }}
+                </div>
+              </div>
+
+              <div class="meta">
+                <span class="status" [ngClass]="getStatusClass(it.Status)">
+                  {{ getStatusLabel(it.Status) }}
+                </span>
+                <span class="time">{{ timeText(it.LastMessageTime) }}</span>
+              </div>
+            </div>
+
+            <div class="bottom">
+              <div class="last" *ngIf="it.LastMessageText; else noLastH">{{ it.LastMessageText }}</div>
+              <ng-template #noLastH>
+                <div class="last" style="opacity:.6;">(Chưa có last message)</div>
+              </ng-template>
+
+              <nb-badge
+                *ngIf="it.UnreadCount > 0"
+                [text]="it.UnreadCount"
+                status="danger"
+                position="top right"
+                class="badge"
+              ></nb-badge>
+            </div>
+          </div>
+
+          <div class="empty" *ngIf="!isLoading && handlingItems.length === 0">
+            Không có chat nào đang hỗ trợ 😌
+          </div>
+        </div>
+      </nb-tab>
+
+      <!-- TAB 3: ALL -->
+      <nb-tab [tabTitle]="'Tất cả (' + allCount + ')'">
+        <div class="wl-list">
+          <div class="wl-item" *ngFor="let it of allItems" (click)="onPick(it)">
+            <div class="top">
+              <div class="codes">
+                <div class="code">
+                  <b>{{ displayName(it) }}</b>
+                </div>
+                <div class="code2">
+                  CustomerCode: {{ it.CustomerCode }} • ChatBox: {{ it.ChatBoxCode }}
+                </div>
+              </div>
+
+              <div class="meta">
+                <span class="status" [ngClass]="getStatusClass(it.Status)">
+                  {{ getStatusLabel(it.Status) }}
+                </span>
+                <span class="time">{{ timeText(it.LastMessageTime) }}</span>
+              </div>
+            </div>
+
+            <div class="bottom">
+              <div class="last" *ngIf="it.LastMessageText; else noLast2">{{ it.LastMessageText }}</div>
+              <ng-template #noLast2>
+                <div class="last" style="opacity:.6;">(Chưa có last message)</div>
+              </ng-template>
+
+              <nb-badge
+                *ngIf="it.UnreadCount > 0"
+                [text]="it.UnreadCount"
+                status="danger"
+                position="top right"
+                class="badge"
+              ></nb-badge>
+            </div>
+          </div>
+
+          <div class="empty" *ngIf="!isLoading && allItems.length === 0">
+            Chưa có đoạn chat nào 😴
+          </div>
+        </div>
+      </nb-tab>
+    </nb-tabset>
+  </nb-card-body>
+
+
+
+
+
+  
+</nb-card>

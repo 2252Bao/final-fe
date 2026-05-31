@@ -1,0 +1,30 @@
+@mixin nb-overrides() {
+  nb-menu {
+    .menu-item {
+      a {
+        color: nb-theme(menu-color) !important;
+        fill: nb-theme(menu-color) !important;
+
+        nb-icon {
+          color: nb-theme(menu-color) !important;
+        }
+
+        &:hover {
+          color: nb-theme(menu-color-hover) !important;
+          nb-icon {
+            color: nb-theme(menu-color-hover) !important;
+          }
+        }
+      }
+
+      &.active a {
+        color: nb-theme(menu-color-hover) !important;
+        font-weight: bold;
+
+        nb-icon {
+          color: nb-theme(menu-color-hover) !important;
+        }
+      }
+    }
+  }
+}

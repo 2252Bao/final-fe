@@ -1,0 +1,141 @@
+:host ::ng-deep .fc {
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+ 
+    color: var(--text-on-menu);
+  }
+  
+  :host ::ng-deep .fc-toolbar-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-on-menu);
+  }
+  
+  /* FULLCALENDAR EVENT (TUẦN, NGÀY, THÁNG) */
+  :host ::ng-deep .fc-event,
+  :host ::ng-deep .fc-timegrid-event,
+  :host ::ng-deep .fc-daygrid-event {
+    background-color: var(--menu-color) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  
+  :host ::ng-deep .fc-event * {
+   
+    color: inherit !important;
+  }
+  
+  /* SỐ NGÀY TRÊN LỊCH THÁNG */
+  :host ::ng-deep .fc-daygrid-day-number {
+    font-weight: 600;
+    color: var(--text-on-menu);
+  }
+  
+  /* NÚT MẶC ĐỊNH */
+  :host ::ng-deep .fc-button {
+    background-color: var(--menu-color) !important;
+    border-color: var(--menu-color) !important;
+    color: var(--text-on-menu) !important;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  
+  :host ::ng-deep .fc-button:hover {
+    filter: brightness(1.1);
+  }
+  
+  /* NEBULAR CALENDAR */
+ 
+  
+ 
+  /* SELECT CHẾ ĐỘ XEM VÀ NÚT */
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  
+    nb-select,
+    button[nbbutton] {
+      background-color: var(--menu-color) !important;
+      color: #FFFFFF !important;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+  
+    nb-option {
+      background-color: white;
+      color: black;
+    }
+  }
+  
+  /* LAYOUT */
+  .calendar-container {
+    display: flex;
+    gap: 24px;
+  
+    nb-calendar {
+      flex-shrink: 0;
+    }
+  
+    full-calendar {
+      flex-grow: 1;
+    }
+  }
+  :host ::ng-deep .fc-col-header-cell {
+    background-color:var(--menu-color) !important; /* nền xám nhẹ cho cả ô */
+  }
+  
+  :host ::ng-deep .fc-col-header-cell-cushion {
+    color: #FFFFFF !important;
+    font-weight: 600;
+  }
+  
+
+  nb-option.selected {
+    background-color: var(--menu-color) !important;
+    color: #FFFFFF !important;
+  }
+
+  :host ::ng-deep nb-calendar-pageable-navigation {
+    display: flex;
+    gap: 12px; /* hoặc 16px nếu muốn rộng hơn */
+    align-items: center;
+  }
+  
+  .controls-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    .left-controls {
+      display: flex;
+      align-items: center;
+    }
+  
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+  
+  ::ng-deep .btn-dec {
+    background-color: var(--menu-color) !important;
+    border-color: var(--menu-color) !important;
+    color: #fff !important;
+  
+    nb-icon {
+      color: #fff !important;
+      margin-right: 4px;
+    }
+  
+    &:hover {
+      box-shadow: 0 0 10px var(--menu-color), 0 0 20px var(--menu-color);
+      opacity: 0.95;
+    }
+  }
+  

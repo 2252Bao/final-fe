@@ -1,0 +1,7 @@
+<div class="image-list">
+    <div class="image-box" *ngFor="let img of images; let i = index">
+      <img [src]="img" width="60" height="40" />
+      <button *ngIf="isEditing" nbButton size="tiny" status="danger" (click)="removeImage(i)">X</button>
+    </div>
+  </div>
+  

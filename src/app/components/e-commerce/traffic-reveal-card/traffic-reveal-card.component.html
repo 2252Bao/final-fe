@@ -1,0 +1,45 @@
+<div style="display: flex; gap: 16px;">
+  <!-- Card 1: Doanh thu -->
+  <nb-card size="small" style="flex: 1;height: 700px;">
+    <ngx-traffic-cards-header
+      [type]="period1"
+      [title]="'Doanh thu'"
+      (periodChange)="setPeriodCard1($event)">
+    </ngx-traffic-cards-header>
+
+    <div class="front-cards-row">
+      <ngx-traffic-front-card [frontCardData]="trafficListData"></ngx-traffic-front-card>
+    </div>
+
+    <nb-icon class="toggle-icon" icon="chevron-up-outline" pack="eva" (click)="toggleView()"></nb-icon>
+  </nb-card>
+
+  <!-- Card 2: Số lượng khách hàng -->
+  <nb-card size="small" style="flex: 1;height: 700px;">
+    <ngx-traffic-cards-header
+      [type]="period2"
+      [title]="'Số lượng khách hàng'"
+      (periodChange)="setPeriodCard2($event)">
+    </ngx-traffic-cards-header>
+
+    <div class="front-cards-row">
+      <ngx-traffic-front-card [frontCardData]="trafficListData2"></ngx-traffic-front-card>
+    </div>
+
+    <nb-icon class="toggle-icon" icon="chevron-up-outline" pack="eva" (click)="toggleView()"></nb-icon>
+  </nb-card>
+</div>
+
+<!-- Tabs chứa biểu đồ rộng hết -->
+<nb-tabset fullWidth style="margin-top: 0px;">
+  <nb-tab tabTitle="Biểu đồ Doanh thu">
+    <div >
+      <div echarts [options]="chartOptions1" class="echart" style="height: 350px; width: 100%;"></div>
+    </div>
+  </nb-tab>
+  <nb-tab tabTitle="Biểu đồ Khách hàng">
+    <div >
+      <div echarts [options]="chartOptions2" class="echart" style="height: 350px; width: 100%;"></div>
+    </div>
+  </nb-tab>
+</nb-tabset>

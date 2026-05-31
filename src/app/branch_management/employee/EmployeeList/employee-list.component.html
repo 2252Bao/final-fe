@@ -1,0 +1,23 @@
+<nb-card>
+    <nb-card-header class="d-flex justify-content-between align-items-center">
+      <span>Quản lý tài khoản nhân viên</span>
+      <button
+        nbButton
+        status="warning"
+        size="small"
+        [disabled]="!selectedEmployee"
+        (click)="editPermission()">
+        <nb-icon icon="settings-2-outline"></nb-icon>
+        Chỉnh sửa quyền
+      </button>
+    </nb-card-header>
+  
+    <nb-card-body>
+      <ng2-smart-table
+        [settings]="settings"
+        [source]="source"
+        (userRowSelect)="onRowSelect($event)">
+      </ng2-smart-table>
+    </nb-card-body>
+  </nb-card>
+  

@@ -1,0 +1,180 @@
+<nb-card>
+  <nb-card-header>Thông tin sử dụng phòng</nb-card-header>
+  <nb-card-body>
+    <!-- 2 bảng trên: Cấu hình phòng + Thông tin sử dụng -->
+    <div class="d-flex flex-wrap justify-content-center mb-3" style="gap: 30px;">
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header>Cấu hình phòng</nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table [settings]="roomConfigSettings" [source]="roomConfigData"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header>Thông tin sử dụng</nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table [settings]="usageInfoSettings" [source]="usageInfoData"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+    <!-- Tổng tiền phòng -->
+    <div class="text-end mb-5" style="font-size: 18px; font-weight: bold; color: red;">
+      TỔNG TIỀN PHÒNG + PHỤ THU: {{ totalRoomAndExtraFee | number }} đ
+    </div>
+
+    <!-- Dịch vụ -->
+    <div class="d-flex flex-wrap justify-content-center mb-3" style="gap: 30px;">
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Chi tiết dịch vụ</span>
+          <button nbButton size="small" status="success"
+            (click)="addSelectedService()" 
+            [disabled]="!selectedService || isCheckout">THÊM DỊCH VỤ</button>
+        </nb-card-header>
+        <nb-card-body class="custom-table">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 1000px;">
+              <ng2-smart-table
+                [settings]="serviceListSettings"
+                [source]="serviceListData"
+                (userRowSelect)="onServiceRowSelect($event)">
+              </ng2-smart-table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Dịch vụ đã book</span>
+          <button nbButton size="small" status="danger"
+            (click)="removeSelectedBookedService()"
+            [disabled]="!selectedBookedService || isCheckout">XÓA DỊCH VỤ</button>
+        </nb-card-header>
+        <nb-card-body class="custom-table">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 1000px;">
+              <ng2-smart-table
+                [settings]="bookedServiceSettings"
+                [source]="bookedServiceData"
+                (userRowSelect)="onBookedServiceRowSelect($event)">
+              </ng2-smart-table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+    <div class="text-end mb-5" style="font-size: 18px; font-weight: bold; color: red;">
+      TỔNG TIỀN DỊCH VỤ: {{ totalServiceFee | number }} đ
+    </div>
+
+    <!-- Hàng hóa -->
+    <div class="d-flex flex-wrap justify-content-center mb-3" style="gap: 30px;">
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Chi tiết hàng hóa</span>
+          <button nbButton size="small" status="success"
+            (click)="addSelectedGoods()" 
+            [disabled]="!selectedGoods || isCheckout">THÊM HÀNG HÓA</button>
+        </nb-card-header>
+        <nb-card-body class="custom-table">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 1000px;">
+              <ng2-smart-table
+                [settings]="goodsListSettings"
+                [source]="goodsListData"
+                (userRowSelect)="onGoodsRowSelect($event)">
+              </ng2-smart-table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Hàng hóa đã chọn</span>
+          <button nbButton size="small" status="danger"
+            (click)="removeSelectedBookedGoods()"
+            [disabled]="!selectedBookedGoods || isCheckout">XÓA HÀNG HÓA</button>
+        </nb-card-header>
+        <nb-card-body class="custom-table">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 1000px;">
+              <ng2-smart-table
+                [settings]="bookedGoodsSettings"
+                [source]="bookedGoodsData"
+                (userRowSelect)="onBookedGoodsRowSelect($event)"
+                (editConfirm)="onEditBookedGoodsConfirm($event)">
+              </ng2-smart-table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+    <div class="text-end" style="font-size: 18px; font-weight: bold; color: red;">
+      TỔNG TIỀN HÀNG HÓA: {{ totalGoodsFee | number }} đ
+    </div>
+
+    <!-- Tài sản và đền bù -->
+    <div class="d-flex flex-wrap justify-content-center mb-3" style="gap: 30px; margin-top: 30px;">
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Chọn tài sản</span>
+          <div class="d-flex gap-2">
+            <button nbButton size="small" status="success"
+              (click)="addSelectedAsset()"
+              [disabled]="!selectedAsset || isCheckout">CHỌN TÀI SẢN</button>
+          </div>
+        </nb-card-header>
+        <nb-card-body class="custom-table">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 1000px;">
+              <ng2-smart-table
+                [settings]="assetListSettings"
+                [source]="assetListData"
+                (userRowSelect)="onAssetRowSelect($event)">
+              </ng2-smart-table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+
+      <nb-card size="small" style="width: 48%;">
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Đền bù tài sản</span>
+          <div class="d-flex gap-2">
+            <button nbButton size="small" status="danger"
+              (click)="removeSelectedCompensationAsset()"
+              [disabled]="!selectedCompensationAsset || isCheckout">XÓA TÀI SẢN</button>
+          </div>
+        </nb-card-header>
+        <nb-card-body class="custom-table">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 1000px;">
+              <ng2-smart-table
+                [settings]="compensationListSettings"
+                [source]="compensationListData"
+                (deleteConfirm)="onDeleteDamageConfirm($event)"
+                (userRowSelect)="onCompensationAssetRowSelect($event)"
+                (editConfirm)="onEditDamagePercent($event)">
+              </ng2-smart-table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+    <div class="text-end" style="font-size: 18px; font-weight: bold; color: red;">
+      TỔNG TIỀN ĐỀN BÙ: {{ totalCompensationFee | number }} đ
+    </div>
+
+    <div style="width: 100%; text-align: right;">
+      <div class="mt-5" style="font-size: 24px; font-weight: bold; color: red;">
+        TỔNG TIỀN ĐƠN PHÒNG: {{ getTotalInvoiceAmount() | number }} đ
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,25 @@
+<nb-card>
+    <nb-card-header>Chọn ngày và giờ</nb-card-header>
+  
+    <nb-card-body>
+      <div class="field-wrapper">
+        <label>Ngày</label>
+        <input nbInput fullWidth
+               [nbDatepicker]="datepicker"
+               placeholder="Chọn ngày"
+               [(ngModel)]="selectedDate">
+        <nb-datepicker #datepicker></nb-datepicker>
+      </div>
+  
+      <div class="field-wrapper" style="margin-top: 1rem;">
+        <label>Giờ (HH:mm)</label>
+        <input nbInput fullWidth type="time" [(ngModel)]="selectedTime">
+      </div>
+    </nb-card-body>
+  
+    <nb-card-footer class="d-flex justify-content-end">
+      <button nbButton status="danger" size="small" (click)="cancel()">Huỷ</button>
+      <button nbButton status="success" size="small" (click)="confirm()" style="margin-left: 10px;">Xác nhận</button>
+    </nb-card-footer>
+  </nb-card>
+  

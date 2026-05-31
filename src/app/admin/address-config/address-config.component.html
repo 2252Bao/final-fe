@@ -1,0 +1,88 @@
+<nb-card>
+  <nb-card-header class="header">
+    <div>
+      <div class="title">Cấu hình chat bot AI</div>
+      <div class="sub">
+      
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button nbButton status="basic" size="small" (click)="load()" [disabled]="loading || saving">
+        <nb-icon icon="refresh-outline"></nb-icon>
+        Tải lại
+      </button>
+
+      <button nbButton status="danger" size="small" (click)="resetToDefault()" [disabled]="loading || saving">
+        <nb-icon icon="trash-2-outline"></nb-icon>
+        Reset mặc định
+      </button>
+
+      <button nbButton status="primary" size="small" (click)="save()" [disabled]="loading || saving">
+        <nb-icon icon="save-outline"></nb-icon>
+        Lưu
+      </button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="busy" *ngIf="loading || saving">
+      <nb-spinner size="medium"></nb-spinner>
+      <div class="busy-text">
+        {{ loading ? 'Đang tải cấu hình...' : 'Đang lưu cấu hình...' }}
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Xưng hô AI nhận diện</label>
+        <input nbInput fullWidth placeholder="Ví dụ: Chị" [(ngModel)]="model.Form_of_address_AI" />
+        <div class="hint">AI sẽ dùng để nhận biết cách xưng hô trong hội thoại.</div>
+      </div>
+
+      <div class="field">
+        <label>Xưng hô mặc định để trả lời khách</label>
+        <input nbInput fullWidth placeholder="Ví dụ: Em" [(ngModel)]="model.Default_form_of_address_Cus" />
+        <div class="hint">Nếu không chắc chắn, chatbot sẽ dùng xưng hô này khi phản hồi.</div>
+      </div>
+
+      <div class="field">
+        <label>Độ tin cậy</label>
+        <input nbInput fullWidth placeholder="Ví dụ: 0.6" [(ngModel)]="confidenceInput" />
+        <div class="hint">Nhập được cả <b>0,6</b> hoặc <b>0.6</b> (từ 0 đến 1).</div>
+      </div>
+    </div>
+
+    <nb-card class="links-card">
+      <nb-card-header class="links-header">
+        <div>
+          <div class="links-title">Liên kết tham khảo</div>
+          <div class="links-sub">Thêm / xoá các link nguồn để chatbot tham chiếu.</div>
+        </div>
+      </nb-card-header>
+
+      <nb-card-body>
+        <div class="link-add">
+          <input nbInput fullWidth placeholder="Dán link vào đây... (https://)" [(ngModel)]="newLink" />
+          <button nbButton status="success" (click)="addLink()" [disabled]="loading || saving">
+            <nb-icon icon="plus-outline"></nb-icon>
+            Thêm link
+          </button>
+        </div>
+
+        <div class="link-list" *ngIf="model.Link_tham_khao?.length; else emptyLinks">
+          <div class="link-item" *ngFor="let l of model.Link_tham_khao; let i = index">
+            <a [href]="l" target="_blank" rel="noopener noreferrer">{{ l }}</a>
+            <button nbButton size="tiny" status="danger" (click)="removeLink(i)" [disabled]="loading || saving">
+              <nb-icon icon="close-outline"></nb-icon>
+            </button>
+          </div>
+        </div>
+
+        <ng-template #emptyLinks>
+          <div class="empty">Chưa có liên kết nào.</div>
+        </ng-template>
+      </nb-card-body>
+    </nb-card>
+  </nb-card-body>
+</nb-card>

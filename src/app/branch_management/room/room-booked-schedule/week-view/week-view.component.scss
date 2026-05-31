@@ -1,0 +1,26 @@
+.week-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    padding: 1rem;
+  }
+  
+  .day-column {
+    background: #f9f9f9;
+    padding: 8px;
+    border-radius: 6px;
+  }
+  
+  .day-label {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  
+  .booking-slot {
+    background-color: #ffe5e5;
+    border-left: 4px solid red;
+    padding: 4px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+  

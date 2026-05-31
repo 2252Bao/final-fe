@@ -1,0 +1,84 @@
+:host {
+    display: block;
+  }
+  @import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Thay đổi màu chữ tiêu đề thành vàng */
+
+
+/* Thay đổi màu nền của hàng được chọn thành vàng nhạt */
+::ng-deep ng2-smart-table tbody tr.selected {
+  background-color: nb-theme(menu-color-hover) !important; /* Vàng nhạt */
+  color: #FFFFFF; /* Màu chữ mặc định */
+}
+
+::ng-deep ng2-smart-table tbody tr.selected div,
+::ng-deep ng2-smart-table tbody tr.selected a {
+  color: #000000 !important;
+}
+
+
+
+/* Ghi đè màu chữ tiêu đề */
+::ng-deep ng2-smart-table a.ng2-smart-sort-link {
+  color: nb-theme(menu-color) !important;
+}
+
+::ng-deep button[nbButton] {
+  background-color: var(--menu-color) !important;
+    border-color: var(--menu-color) !important;
+    color: #fff !important;
+  
+    nb-icon {
+      color: #fff !important;
+      margin-right: 4px;
+    }
+  
+    &:hover {
+      box-shadow: 0 0 10px var(--menu-color), 0 0 20px var(--menu-color);
+      opacity: 0.95;
+    }
+}
+
+::ng-deep .ng2-smart-page-item.page-item.active .ng2-smart-page-link {
+  background-color: nb-theme(menu-color) !important;
+  font-weight: bold;
+  color: #fff !important;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.badge {
+  display: inline-block;
+  
+  font-size: 25px;
+  font-weight: 600;
+  border-radius: 2px;
+  color: #fff;
+  white-space: nowrap;
+  width: 900px;
+
+  &.badge-success {
+    background-color: #28a745;
+  }
+
+  &.badge-danger {
+    background-color: #dc3545;
+  }
+
+  &.badge-secondary {
+    background-color: #6c757d;
+  }
+}
+::ng-deep .ng2-smart-actions {
+    color: var(--menu-color) !important;
+  }
+  ::ng-deep .ng2-smart-action-add-add {
+    background-color: var(--menu-color) !important;
+  }

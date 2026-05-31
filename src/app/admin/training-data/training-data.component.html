@@ -1,0 +1,166 @@
+<nb-card>
+  <nb-card-header class="header">
+    <div class="header-left">
+      <div class="title">Quản lý dữ liệu train model AI</div>
+      <div class="sub">✅ Đã gọi 2 API GET để đổ dữ liệu cho 2 bảng (Occupancy + Booking)</div>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <nb-tabset fullWidth (changeTab)="onTabChange($event)">
+      <!-- ================= TAB 1: OCCUPANCY ================= -->
+      <nb-tab tabTitle="Dữ liệu tỉ lệ lấp đầy">
+        <div class="topbar">
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Tổng dòng</div>
+              <div class="value">{{ occCount }}</div>
+            </div>
+
+            <div class="stat">
+              <div class="label">Cập nhật lần cuối</div>
+              <div class="value muted">{{ fmtTime(occLastUpdated) }}</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <!-- ✅ Tải dữ liệu = Download Excel FULL -->
+            <button nbButton status="primary" size="small" (click)="downloadTrainingExcel('OCC')" [disabled]="isBusy || loadingOcc">
+              <nb-icon icon="cloud-download-outline"></nb-icon>
+              Tải dữ liệu (Excel)
+            </button>
+
+            <!-- ✅ Template bằng XLSX -->
+            <button nbButton status="info" size="small" (click)="downloadTemplate('OCC')" [disabled]="isBusy">
+              <nb-icon icon="download-outline"></nb-icon>
+              Tải template
+            </button>
+
+            <!-- ✅ Reset toàn bộ -->
+            <button nbButton status="danger" size="small" (click)="triggerUpload('OCC', 'RESET', occFile)" [disabled]="isBusy">
+              <nb-icon icon="trash-2-outline"></nb-icon>
+              Upload reset
+            </button>
+
+            <!-- ✅ Add thêm -->
+            <button nbButton status="success" size="small" (click)="triggerUpload('OCC', 'ADD', occFile)" [disabled]="isBusy">
+              <nb-icon icon="plus-circle-outline"></nb-icon>
+              Add dữ liệu
+            </button>
+
+            <!-- ✅ Đồng bộ DB -->
+            <button nbButton status="warning" size="small" (click)="syncFromDb('OCC')" [disabled]="isBusy">
+              <nb-icon icon="sync-outline"></nb-icon>
+              Đồng bộ (DB)
+            </button>
+
+            <input #occFile type="file" accept=".xlsx,.xls" hidden (change)="onFileSelected($event)" />
+          </div>
+        </div>
+
+        <!-- info box (không dùng nb-alert) -->
+        <div class="hint-box" style="margin: 10px 0 14px; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.03);">
+          <b>Lưu ý:</b> Template có 1 dòng hướng dẫn (dòng 1). Header nằm ở dòng 2. Nhập dữ liệu từ dòng 3.
+        </div>
+
+        <div class="busy" *ngIf="isBusy || loadingOcc">
+          <nb-spinner size="medium"></nb-spinner>
+          <div class="busy-text">
+            {{ busyTextOcc || (loadingOcc ? 'Đang tải Occupancy...' : 'Đang xử lý...') }}
+          </div>
+        </div>
+
+        <nb-card class="table-card">
+          <nb-card-header class="table-header">
+            <div>Danh sách dữ liệu train (Occupancy)</div>
+            <div class="hint">Header: Branch, Month, Day, Season, OccupancyRate</div>
+          </nb-card-header>
+
+          <nb-card-body>
+            <div class="table-wrap">
+              <ng2-smart-table [settings]="occTableSettings" [source]="occData"></ng2-smart-table>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </nb-tab>
+
+      <!-- ================= TAB 2: BOOKING TRAIN ================= -->
+      <nb-tab tabTitle="Dữ liệu booking (train gợi ý dịch vụ)">
+        <div class="topbar">
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Tổng dòng</div>
+              <div class="value">{{ bookingCount }}</div>
+            </div>
+
+            <div class="stat">
+              <div class="label">Cập nhật lần cuối</div>
+              <div class="value muted">{{ fmtTime(bookingLastUpdated) }}</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <!-- ✅ Tải dữ liệu = Download Excel FULL -->
+            <button nbButton status="primary" size="small" (click)="downloadTrainingExcel('BOOK')" [disabled]="isBusy || loadingBook">
+              <nb-icon icon="cloud-download-outline"></nb-icon>
+              Tải dữ liệu (Excel)
+            </button>
+
+            <!-- ✅ Template bằng XLSX -->
+            <button nbButton status="info" size="small" (click)="downloadTemplate('BOOK')" [disabled]="isBusy">
+              <nb-icon icon="download-outline"></nb-icon>
+              Tải template
+            </button>
+
+            <!-- ✅ Reset toàn bộ -->
+            <button nbButton status="danger" size="small" (click)="triggerUpload('BOOK', 'RESET', bookFile)" [disabled]="isBusy">
+              <nb-icon icon="trash-2-outline"></nb-icon>
+              Upload reset
+            </button>
+
+            <!-- ✅ Add thêm -->
+            <button nbButton status="success" size="small" (click)="triggerUpload('BOOK', 'ADD', bookFile)" [disabled]="isBusy">
+              <nb-icon icon="plus-circle-outline"></nb-icon>
+              Add dữ liệu
+            </button>
+
+            <!-- ✅ Đồng bộ DB -->
+            <button nbButton status="warning" size="small" (click)="syncFromDb('BOOK')" [disabled]="isBusy">
+              <nb-icon icon="sync-outline"></nb-icon>
+              Đồng bộ (DB)
+            </button>
+
+            <input #bookFile type="file" accept=".xlsx,.xls" hidden (change)="onFileSelected($event)" />
+          </div>
+        </div>
+
+        <!-- info box (không dùng nb-alert) -->
+        <div class="hint-box" style="margin: 10px 0 14px; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.03);">
+          <b>Lưu ý:</b> Template có 1 dòng hướng dẫn (dòng 1). Header nằm ở dòng 2. Nhập dữ liệu từ dòng 3. Các cột <b>s_*</b> chỉ nhập <b>0/1</b>.
+        </div>
+
+        <div class="busy" *ngIf="isBusy || loadingBook">
+          <nb-spinner size="medium"></nb-spinner>
+          <div class="busy-text">
+            {{ busyTextBook || (loadingBook ? 'Đang tải Booking...' : 'Đang xử lý...') }}
+          </div>
+        </div>
+
+        <nb-card class="table-card">
+          <nb-card-header class="table-header">
+            <div>Danh sách dữ liệu train (Booking)</div>
+            <div class="hint">
+              Header: BranchCode, RoomTypeCode, AdultCount, ChildCount, NightCount, Month, IsWeekend + các cột s_*
+            </div>
+          </nb-card-header>
+
+          <nb-card-body>
+            <div class="table-wrap wide">
+              <ng2-smart-table [settings]="bookingTableSettings" [source]="bookingData"></ng2-smart-table>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </nb-tab>
+    </nb-tabset>
+  </nb-card-body>
+</nb-card>

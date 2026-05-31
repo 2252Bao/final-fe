@@ -1,0 +1,20 @@
+<nb-card size="medium">
+  <nb-card-header class="header-container">
+    <!-- Header chọn chu kỳ thời gian -->
+    <ngx-traffic-cards-header
+      [title]="'Thống kê khách trở lại'"
+      [type]="period"
+      (periodChange)="onPeriodChange($event)">
+    </ngx-traffic-cards-header>
+  </nb-card-header>
+
+  <nb-card-body >
+    <!-- Biểu đồ đường -->
+    <ngx-visitors-analytics-chart  [chartData]="visitorsAnalyticsData"></ngx-visitors-analytics-chart>
+  </nb-card-body>
+
+  <!-- Biểu đồ hình tròn -->
+  <!-- <ngx-slide-out [showVisitorsStatistics]="true">
+    <ngx-visitors-statistics [value]="pieChartValue"></ngx-visitors-statistics>
+  </ngx-slide-out> -->
+</nb-card>

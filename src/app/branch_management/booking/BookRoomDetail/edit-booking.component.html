@@ -1,0 +1,122 @@
+<nb-card style="min-width: 2300px;">
+  <nb-card-header class="header-wrapper">
+    <div>Chi tiết đặt phòng</div>
+    <div class="button-group-right">
+      <button nbButton status="primary" (click)="goBack()">⬅️ Quay lại</button>
+      <button nbButton status="info" (click)="viewInvoice()">🧾 Xem hóa đơn</button>
+      <!-- <button nbButton status="success" (click)="viewCustomer()">👤 Xem khách hàng</button> -->
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+
+    <!-- Khu vực thời gian Check-in / Check-out thực tế -->
+    <div class="checkin-checkout-grid mb-6" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin-bottom: 24px;">
+      
+      <!-- Check-in thực tế -->
+<div class="field-wrapper">
+  <label>Thời gian Check-in thực tế</label>
+  <div class="d-flex align-items-center">
+    <input nbInput fullWidth [value]="actualCheckInTime" readonly style="font-weight: 500;">
+    <button nbButton size="small" status="success"
+            (click)="openCheckInModal()"
+            [disabled]="!!actualCheckInTime"
+            style="margin-left: 12px;">
+      Check-in
+    </button>
+  </div>
+</div>
+
+
+      <!-- Check-out thực tế -->
+<div class="field-wrapper">
+  <label>Thời gian Check-out thực tế</label>
+  <div class="d-flex align-items-center">
+    <input nbInput fullWidth [value]="actualCheckOutTime" readonly style="font-weight: 500;">
+    <button nbButton size="small" status="danger"
+            (click)="openCheckOutModal()"
+            [disabled]="!!actualCheckOutTime  ||!actualCheckInTime "
+            style="margin-left: 12px;">
+      Check-out
+    </button>
+  </div>
+</div>
+
+
+    </div>
+
+    <!-- Giao diện grid thông tin booking -->
+    <div class="booking-grid mb-6" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+
+      <!-- Mã hóa đơn -->
+      <div class="field-wrapper">
+        <label>Mã hóa đơn</label>
+        <input nbInput fullWidth
+               [value]="invoiceCode"
+               readonly
+               style="font-weight: 500;">
+      </div>
+
+      <!-- Các trường động -->
+      <ng-container *ngFor="let field of fields">
+        <div class="field-wrapper">
+          <label>{{ field.label }}</label>
+
+          <!-- Nếu là ghi chú hoặc mô tả -->
+          <textarea *ngIf="field.label.includes('Ghi chú') || field.label.includes('Mô tả')"
+                    nbInput fullWidth
+                    [value]="field.value"
+                    readonly
+                    rows="5"
+                    style="font-weight: 500;"></textarea>
+
+          <!-- Các field khác -->
+          <input *ngIf="!field.label.includes('Ghi chú') && !field.label.includes('Mô tả')"
+                 nbInput fullWidth
+                 [value]="field.value"
+                 readonly
+                 [ngClass]="{
+                   'status-green': field.color === 'green',
+                   'status-yellow': field.color === 'yellow',
+                   'status-red': field.color === 'red'
+                 }"
+                 style="font-weight: 500;">
+        </div>
+      </ng-container>
+
+    </div>
+
+    <!-- Các Tabs -->
+    <nb-tabset fullWidth>
+      <nb-tab tabTitle="Thông tin người ở">
+       <ngx-guest-form
+  [room]="bookingData"
+  [booking]="bookingData"
+  [bookingId]="bookingId"
+  (guestListChange)="onGuestListChange($event)">
+</ngx-guest-form>
+
+      </nb-tab>
+
+      <nb-tab tabTitle="Thông tin sử dụng phòng">
+        <ngx-room-usage-info
+        [booking]="bookingData"
+          [standardPeople]="2"
+          [maxPeople]="4"
+          [extraAdultFee]="100000"
+          [extraChildFee]="50000"
+          [numAdults]="3"
+          [numChildren]="2"
+          [numBabies]="1"
+          (totalAmountChange)="onTotalAmountChange($event)"
+          >
+        </ngx-room-usage-info>
+      </nb-tab>
+
+      <!-- <nb-tab tabTitle="Chăm sóc khách hàng">
+        <ngx-customer-care></ngx-customer-care>
+      </nb-tab> -->
+    </nb-tabset>
+
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,11 @@
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between align-items-center">
+    <div class="font-weight-bold">Đăng nhập</div>
+    <img src="https://muongthanh.com/images/config/hospitality-01_1573530857.png" height="30">
+  </nb-card-header>
+  <nb-card-body>
+    <input nbInput fullWidth placeholder="Email" [(ngModel)]="email">
+    <input nbInput fullWidth placeholder="Mật khẩu" type="password" [(ngModel)]="password">
+    <button nbButton status="primary" fullWidth (click)="login()">Đăng nhập</button>
+  </nb-card-body>
+</nb-card>

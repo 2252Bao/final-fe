@@ -1,0 +1,49 @@
+.face-camera-wrapper {
+    text-align: center;
+  
+    .video-wrapper {
+      position: relative;
+      display: inline-block;
+  
+      video, canvas {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+  }
+  
+  .image-box {
+    position: relative;
+  
+    img {
+      border-radius: 6px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+  
+    button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translate(50%, -50%);
+      border-radius: 50%;
+      padding: 0 6px;
+    }
+  }
+  .status-badge {
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+  
+  .status-badge.approved {
+    color: #28a745; // xanh lá
+  }
+  
+  .status-badge.pending {
+    color: #ffc107; // vàng
+  }
+  
+  

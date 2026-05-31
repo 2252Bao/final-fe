@@ -1,0 +1,62 @@
+<div class="row">
+    <!-- Cột 1: Bảng yêu cầu khách hàng -->
+    <div class="col-md-6 mb-4">
+      <nb-card>
+        <nb-card-header>Danh sách yêu cầu khách hàng</nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table 
+            [settings]="requestSettings" 
+            [source]="requestSource"
+            (createConfirm)="onCreateConfirm($event)">
+          </ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  
+    <!-- Cột 2: Khung chat -->
+    <div class="col-md-6">
+      <nb-card>
+        <nb-card-header>Trao đổi với khách hàng</nb-card-header>
+        <nb-card-body>
+  
+          <!-- Khung Chat -->
+          <nb-chat title="Chăm sóc khách hàng" size="large" status="primary">
+            <nb-chat-message *ngFor="let msg of messages"
+                             [type]="msg.type"
+                             [message]="msg.text"
+                             [reply]="msg.reply"
+                             [sender]="msg.user.name"
+                             [date]="msg.date"
+                             [files]="msg.files"
+                             [quote]="msg.quote"
+                             [latitude]="msg.latitude"
+                             [longitude]="msg.longitude"
+                             [avatar]="msg.user.avatar">
+            </nb-chat-message>
+          </nb-chat>
+  
+          <!-- Thanh nhập tin nhắn -->
+          <div class="custom-chat-input d-flex align-items-center border-top p-2 mt-2">
+            <!-- Nút Gửi ảnh -->
+            <button nbButton size="small" (click)="openFileSelector()" class="btn-send-image">
+              📷
+            </button>
+            <input type="file" hidden accept="image/*" (change)="onImageSelected($event)" #fileInput>
+  
+            <!-- Ô nhập text -->
+            <input type="text" [(ngModel)]="newMessage"
+                   placeholder="Type a message"
+                   class="form-control mx-2"
+                   (keyup.enter)="sendTextMessage()">
+  
+            <!-- Nút gửi -->
+            <button nbButton size="small" (click)="sendTextMessage()" class="btn-send-message">
+              ✈
+            </button>
+          </div>
+  
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+  

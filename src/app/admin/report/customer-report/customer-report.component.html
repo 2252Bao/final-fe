@@ -1,0 +1,38 @@
+<nb-card>
+    <nb-card-header class="d-flex justify-between align-center flex-wrap">
+      <div class="d-flex align-center flex-wrap">
+        <nb-select [(selected)]="reportType" (selectedChange)="onReportTypeChange($event)">
+          <nb-option value="month">Theo tháng</nb-option>
+          <nb-option value="year">Theo năm</nb-option>
+        </nb-select>
+  
+        <nb-select class="ml-2" *ngIf="reportType === 'month'" [(selected)]="selectedMonth" (selectedChange)="onMonthChange($event)">
+          <nb-option *ngFor="let m of ['01','02','03','04','05','06','07','08','09','10','11','12']" [value]="m">
+            Tháng {{ m }}
+          </nb-option>
+        </nb-select>
+  
+        <nb-select class="ml-2" [(selected)]="selectedYear" (selectedChange)="onYearChange($event)">
+          <nb-option *ngFor="let y of ['2023','2024','2025','2026']" [value]="y">{{ y }}</nb-option>
+        </nb-select>
+  
+        <nb-select class="ml-2" [(selected)]="selectedBranch" (selectedChange)="onBranchChange($event)">
+          <nb-option *ngFor="let b of branches" [value]="b">{{ b }}</nb-option>
+        </nb-select>
+      </div>
+  
+      <button nbButton status="info" size="small" class="ml-auto" (click)="exportToExcel()">
+        <nb-icon icon="download-outline"></nb-icon> Xuất Excel
+      </button>
+    </nb-card-header>
+  
+    <nb-card-body>
+      <h5 class="text-primary mb-3">{{ reportTitle }}</h5>
+      <div class="text-right font-weight-bold mb-3">
+        Tổng khách hàng: <span class="text-success">{{ totalCustomers | number }}</span>
+      </div>
+  
+      <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+    </nb-card-body>
+  </nb-card>
+  

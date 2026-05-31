@@ -1,0 +1,11 @@
+<div class="month-view">
+    <div class="week-row" *ngFor="let week of weeks">
+      <div class="day-cell" *ngFor="let day of week">
+        <div class="day-label">{{ day.getDate() }}</div>
+        <div class="booking-slot" *ngFor="let booking of getBookingsForDay(day)">
+          {{ booking.id }} - {{ booking.startTime | date:'shortTime' }} - {{ booking.endTime | date:'shortTime' }}
+        </div>
+      </div>
+    </div>
+  </div>
+  

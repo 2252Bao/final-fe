@@ -1,0 +1,111 @@
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between align-items-center">
+    <div>🧾 Thông tin check-in mặc định</div>
+    <div class="status-badge" [ngClass]="{ approved: isApproved, pending: !isApproved }">
+      {{ isApproved ? '✅ Đã duyệt' : '⚠️ Chưa duyệt' }}
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="row">
+      <!-- Cột trái: Thông tin -->
+      <div class="col-md-6">
+        <label>Họ tên *</label>
+        <input nbInput fullWidth [(ngModel)]="name" [class.invalid-input]="showValidation && !name" class="mb-1" />
+
+        <label>Giới tính *</label>
+        <nb-radio-group [(ngModel)]="gender" class="d-flex gap-4 mb-2">
+          <nb-radio value="Nam">Nam</nb-radio>
+          <nb-radio value="Nữ">Nữ</nb-radio>
+        </nb-radio-group>
+
+        <label>Ngày sinh *</label>
+        <input nbInput type="date" fullWidth [(ngModel)]="birthday" [class.invalid-input]="showValidation && !birthday" class="mb-1" />
+
+        <label>Quốc tịch *</label>
+        <input nbInput fullWidth [(ngModel)]="nationality" [class.invalid-input]="showValidation && !nationality" class="mb-1" />
+
+        <label>Loại giấy tờ *</label>
+        <input nbInput fullWidth [(ngModel)]="documentType" [class.invalid-input]="showValidation && !documentType" class="mb-1" />
+
+        <label>Số giấy tờ *</label>
+        <input nbInput fullWidth [(ngModel)]="documentNumber" [class.invalid-input]="showValidation && !documentNumber" class="mb-1" />
+
+        <label>Ghi chú</label>
+        <textarea nbInput fullWidth rows="2" [(ngModel)]="note" class="mb-2"></textarea>
+
+        <label>Ảnh giấy tờ *</label>
+        <div class="d-flex gap-2 align-items-center flex-wrap mb-1">
+          <button nbButton size="small" status="info" (click)="fileInput.click()">📤 Tải ảnh</button>
+          <button
+            style="margin-left: 10px;"
+            nbButton
+            size="small"
+            status="warning"
+            (click)="runOcr()"
+            [disabled]="imagePreviews.length === 0 || isRunningOcr"
+          >
+            <nb-spinner *ngIf="isRunningOcr" size="tiny"></nb-spinner>
+            <span >📄 OCR ảnh giấy tờ</span>
+          </button>
+        </div>
+
+        <input type="file" #fileInput (change)="onImageSelected($event)" accept="image/*" hidden multiple />
+
+        <div class="image-list d-flex flex-wrap mt-2 gap-2" *ngIf="imagePreviews.length > 0">
+          <div class="image-box position-relative" *ngFor="let img of imagePreviews; let i = index">
+            <img [src]="img" width="100" height="70" style="object-fit: cover;" (click)="openImage(i)" />
+            <button
+              nbButton
+              size="tiny"
+              status="danger"
+              style="position: absolute; top: 0; right: 0; transform: translate(50%, -50%); border-radius: 50%; padding: 0 6px;"
+              (click)="removeImage(i)"
+            >
+              X
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="showValidation && imagePreviews.length === 0" class="error-msg text-danger mt-1">
+          ⚠️ Vui lòng tải ít nhất 1 ảnh giấy tờ.
+        </div>
+      </div>
+
+      <!-- Cột phải: Camera -->
+      <div class="col-md-6">
+        <div class="face-camera-wrapper text-center mt-2">
+          <label class="d-block mb-2">Camera khuôn mặt</label>
+          <div class="video-wrapper position-relative d-inline-block">
+            <video #videoElement width="500" height="380" autoplay muted></video>
+            <canvas #canvasElement width="500" height="380" style="position: absolute; top: 0; left: 0;"></canvas>
+          </div>
+
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <button nbButton status="success" (click)="saveMyFace()" [disabled]="isSavingFace">
+              <nb-spinner *ngIf="isSavingFace" size="tiny"></nb-spinner>
+              <span >📸 Lưu khuôn mặt</span>
+            </button>
+            <button style="margin-left: 10px;" nbButton status="info" (click)="recognizeMyFace()">🟢 Nhận diện</button>
+          </div>
+
+          <div *ngIf="result" class="mt-2">👉 Kết quả: <strong>{{ result }}</strong></div>
+
+          <div class="text-center mt-3" *ngIf="capturedFaceImage">
+            <label class="d-block">Ảnh khuôn mặt đã lưu:</label>
+            <img
+              [src]="capturedFaceImage"
+              width="140"
+              height="140"
+              style="object-fit: cover; border-radius: 8px; border: 1px solid #ccc;"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-end mt-4">
+      <button nbButton status="primary" (click)="onSaveInfo()">💾 Lưu thông tin check-in</button>
+    </div>
+  </nb-card-body>
+</nb-card>

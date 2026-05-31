@@ -1,0 +1,62 @@
+::ng-deep nb-chat {
+  box-shadow: none !important;
+  border: 1px solid var(--menu-color);
+  border-radius: 3px;
+}
+
+::ng-deep nb-chat .header {
+  background-color: var(--menu-color) !important;
+  font-weight: bold;
+}
+
+/* Tin nhắn chung */
+::ng-deep nb-chat-message-text .text {
+  padding: 10px;
+  display: inline-block;
+  max-width: 80%;
+  word-break: break-word;
+}
+
+/* Tin nhắn của bạn (người trả lời) */
+::ng-deep nb-chat-message.reply nb-chat-message-text .text {
+  background-color: #ffffff !important;  /* Nền trắng */
+  color: #000000 !important;             /* Chữ đen */
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+/* Tin nhắn của khách hàng */
+::ng-deep nb-chat-message:not(.reply) nb-chat-message-text .text {
+  background-color: var(--menu-color) !important; /* Màu tím mặc định */
+  color: #ffffff !important;                      /* Chữ trắng */
+  border-radius: 10px;
+}
+
+/* Tên người gửi */
+::ng-deep nb-chat-message-text .sender {
+  color: var(--menu-color) !important;
+  font-weight: bold;
+}
+
+/* Thanh nhập tin nhắn */
+::ng-deep .custom-chat-input {
+  box-shadow: none;
+}
+
+/* Nút gửi ảnh và gửi tin nhắn */
+::ng-deep .btn-send-image,
+::ng-deep .btn-send-message {
+  background-color: var(--menu-color) !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+::ng-deep .btn-send-image:hover,
+::ng-deep .btn-send-message:hover {
+  background-color: var(--menu-color) !important;
+  opacity: 0.8;
+}

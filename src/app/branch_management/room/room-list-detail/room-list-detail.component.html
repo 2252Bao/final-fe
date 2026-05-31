@@ -1,0 +1,144 @@
+<nb-card>
+  <nb-card-header class="header">
+    <button nbButton size="small" status="info" (click)="goBack()" class="btn-dec">
+      <nb-icon icon="arrow-back-outline"></nb-icon> Trở về
+    </button>
+
+
+    <input nbInput placeholder="Trạng thái" [value]="status" readonly />
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="room-type-info">
+      <div class="info">
+        <div class="info-columns-5">
+          <div class="column column1">
+            <div class="image-preview">
+              <!-- Ảnh lớn -->
+              <div class="preview-container" (click)="openImage(currentIndex)">
+                <img [src]="images[currentIndex]" alt="preview" />
+              </div>
+
+              <!-- Thumbnail + điều hướng -->
+              <div class="thumbnail-bar">
+                <button class="nav-btn" (click)="prevThumbGroup()">⬅</button>
+                <div class="thumbnail-list">
+                  <img
+                    *ngFor="let img of visibleThumbnails; let i = index"
+                    [src]="img"
+                    [class.selected]="thumbStartIndex + i === currentIndex"
+                    (click)="selectImage(thumbStartIndex + i)"
+                  />
+                </div>
+                <button class="nav-btn" (click)="nextThumbGroup()">➡</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột 1: Mã + Tên -->
+          <div class="column column1">
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Mã phòng</label>
+              <input class="fixed-select" nbInput placeholder="Mã phòng" [value]="roomTypeCode" readonly />
+            </div>
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Tên phòng</label>
+              <input class="fixed-select" nbInput placeholder="Tên phòng" [value]="roomTypeName" readonly />
+            </div>
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Hạng phòng</label>
+              <input class="fixed-select" nbInput placeholder="Hạng phòng" [value]="roomCategory" readonly />
+            </div>
+          </div>
+
+          <!-- Cột 3: Khu vực + Trạng thái + Mô tả -->
+          <div class="column column3">
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Khu vực</label>
+              <input style="width: 700px;" class="fixed-select" nbInput placeholder="Khu vực" [value]="roomArea" readonly />
+            </div>
+
+            <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label>Trạng thái phòng</label>
+              <input style="width: 700px;" class="fixed-select" nbInput placeholder="Trạng thái phòng" [value]="roomStatus" readonly />
+            </div>
+
+            <!-- <div class="form-group" style="display: flex; flex-direction: column; width: 500px;">
+              <label style="margin-left: 10px;">Mô tả</label>
+              <textarea
+                nbInput
+                placeholder="Mô tả"
+                [value]="description"
+                readonly
+                rows="6"
+                style="width: 700px; height: 200px;"
+              ></textarea>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tables-section">
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>Bảng giá chi tiết</nb-card-header>
+          <nb-card-body>
+            <ng2-smart-table  class="readonly-table"
+              [settings]="priceTableSettings"
+              [source]="priceTableSource"
+              (editConfirm)="onEditConfirm($event)"
+            ></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>Bảng sức chứa chi tiết</nb-card-header>
+          <nb-card-body>
+            <ng2-smart-table  class="readonly-table"
+              [settings]="capacityTableSettings"
+              [source]="capacityTableSource"
+              (editConfirm)="onCapacityEdit($event)"
+            ></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+      <div class="table-box">
+        <nb-card>
+          <nb-card-header>Tiện nghi</nb-card-header>
+          <nb-card-body>
+            <ng2-smart-table  class="readonly-table"
+              [settings]="amenityTableSettings"
+              [source]="amenityTableSource"
+              (createConfirm)="onAmenityAdd($event)"
+              (editConfirm)="onAmenityEdit($event)"
+              (deleteConfirm)="onAmenityDelete($event)"
+            ></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      
+    </div>
+    <div class="table-box">
+      <nb-card>
+        <nb-card-header>Tài sản trong phòng  <nb-card-header>
+          <button nbButton size="small" status="info" (click)="viewAllAssetImages()" class="btn-dec" [disabled]="!selectedAsset">
+            <nb-icon icon="image-outline"></nb-icon> Xem ảnh tài sản
+          </button>
+        </nb-card-header></nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table class="view-image"
+  [settings]="assetTableSettings"
+  [source]="assetTableSource"
+  (custom)="onAssetAction($event)"
+  (userRowSelect)="onAssetRowSelect($event)" (editConfirm)="onEditAssetConfirm($event)"></ng2-smart-table>
+
+        </nb-card-body>
+      </nb-card>
+    </div>
+    
+  </nb-card-body>
+</nb-card>

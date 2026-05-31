@@ -1,0 +1,87 @@
+<nb-card>
+  <!-- Header -->
+  <nb-card-header style="display: flex; flex-direction: column; gap: 8px;">
+    <h5 style="margin: 0;">Chi tiết tài khoản khách hàng</h5>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div></div>
+      <button nbButton size="small" status="success" (click)="onSave()">💾 Lưu</button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <!-- Avatar + CustomerCode -->
+    <div style="display: flex; justify-content: center; margin-bottom: 32px;">
+      <div style="display: flex; align-items: center; gap: 32px;">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <img [src]="avatarUrl" alt="Avatar" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #3366FF;" />
+          <button nbButton size="small" status="info" (click)="triggerUpload()" style="margin-top: 12px;">🖼️ Chọn ảnh đại diện</button>
+          <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)" accept="image/*" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label>Mã khách hàng</label>
+            <input nbInput fullWidth [value]="account.CustomerCode" readonly />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form thông tin -->
+    <div class="row" style="gap: 24px; display: flex; flex-wrap: wrap;">
+      <div style="flex: 1 1 45%;">
+        <label>Họ và tên</label>
+        <input nbInput fullWidth [(ngModel)]="account.CustomerName" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Số điện thoại</label>
+        <input nbInput fullWidth [(ngModel)]="account.PhoneNumber" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Email</label>
+        <input nbInput fullWidth [(ngModel)]="account.Email" />
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Giới tính</label>
+        <nb-select [(selected)]="account.Gender" fullWidth>
+          <nb-option value="M">Nam</nb-option>
+          <nb-option value="F">Nữ</nb-option>
+        </nb-select>
+      </div>
+      <div style="flex: 1 1 45%;">
+        <label>Ngày sinh</label>
+        <input nbInput fullWidth [(ngModel)]="account.DateOfBirth" type="date" />
+      </div>
+      <div style="flex: 1 1 100%;">
+        <label>Địa chỉ</label>
+        <input nbInput fullWidth [(ngModel)]="account.Address" />
+      </div>
+    </div>
+
+    <!-- Đổi mật khẩu -->
+    <hr style="margin: 32px 0;" />
+    <h5>🔒 Đổi mật khẩu</h5>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; align-items: flex-end;">
+      <div style="flex: 1 1 22%; min-width: 200px;">
+        <label>Mật khẩu cũ</label>
+        <input nbInput fullWidth type="password" [(ngModel)]="oldPassword" placeholder="Nhập mật khẩu cũ" />
+      </div>
+
+      <div style="flex: 1 1 22%; min-width: 200px;">
+        <label>Mật khẩu mới</label>
+        <input nbInput fullWidth type="password" [(ngModel)]="newPassword" placeholder="Nhập mật khẩu mới" />
+      </div>
+
+      <div style="flex: 1 1 22%; min-width: 200px;">
+        <label>Nhập lại mật khẩu mới</label>
+        <input nbInput fullWidth type="password" [(ngModel)]="confirmPassword" placeholder="Xác nhận mật khẩu mới" />
+      </div>
+
+      <div style="flex: 1 1 12%; min-width: 100px; display: flex; align-items: center;">
+        <button nbButton status="warning" (click)="onChangePassword()" style="width: 100%;">🔄 Đổi mật khẩu</button>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

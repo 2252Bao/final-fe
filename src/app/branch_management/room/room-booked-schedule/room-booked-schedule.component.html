@@ -1,0 +1,20 @@
+<nb-card>
+  <nb-card-header>
+    <div class="controls-wrapper">
+      <div class="left-controls">
+        <button nbButton size="small" status="info" (click)="goBack()" class="btn-dec">
+          <nb-icon icon="arrow-back-outline"></nb-icon> Trở về
+        </button>
+      </div>
+
+
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="calendar-container">
+      <nb-calendar [(date)]="selectedDate" (dateChange)="onDateChange($event)"></nb-calendar>
+      <full-calendar #calendar [options]="calendarOptions"></full-calendar>
+    </div>
+  </nb-card-body>
+</nb-card>

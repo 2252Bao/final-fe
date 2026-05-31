@@ -1,0 +1,45 @@
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="font-weight-bold" style="font-size: 18px;">Danh sách đặt phòng</div>
+    <div class="d-flex gap-2">
+      <button nbButton status="primary" (click)="onCreateBooking()">
+        <nb-icon icon="plus-outline"></nb-icon> ĐẶT PHÒNG
+      </button>
+      <button nbButton status="info" [disabled]="!selectedBooking" (click)="onEditBooking()">
+        <nb-icon icon="edit-outline"></nb-icon> XEM ĐƠN ĐẶT PHÒNG
+      </button>
+      <button nbButton status="warning" [disabled]="!selectedBooking" (click)="onViewBranch()">
+  <nb-icon icon="home-outline"></nb-icon> XEM CHI NHÁNH
+</button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng2-smart-table 
+      [settings]="settings" 
+      [source]="source"
+      (userRowSelect)="onSelectBooking($event)">
+    </ng2-smart-table>
+
+    <div class="d-flex align-items-center justify-content-between mt-4 flex-wrap gap-2">
+      <div class="text-muted">Tổng số: {{ totalItems }}</div>
+      <div class="d-flex align-items-center gap-2">
+        <nb-select [(selected)]="pageSize" (selectedChange)="onChangePerPage($event)" size="small">
+          <nb-option [value]="5">5</nb-option>
+          <nb-option [value]="10">10</nb-option>
+          <nb-option [value]="15">15</nb-option>
+          <nb-option [value]="20">20</nb-option>
+        </nb-select>
+        <span>dòng/trang</span>
+
+        <nb-select [(selected)]="currentPage" (selectedChange)="onChangePage($event)" size="small">
+          <nb-option *ngFor="let page of pageList" [value]="page">{{ page }}</nb-option>
+        </nb-select>
+        <span>/ {{ totalPages }} trang</span>
+
+        <button nbButton size="small" (click)="prevPage()" [disabled]="currentPage === 1">‹ Trước</button>
+        <button nbButton size="small" (click)="nextPage()" [disabled]="currentPage === totalPages">Sau ›</button>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,9 @@
+<div class="week-view">
+    <div class="day-column" *ngFor="let day of daysOfWeek">
+      <div class="day-label">{{ day | date:'EEE, MMM d' }}</div>
+      <div class="booking-slot" *ngFor="let booking of getBookingsForDay(day)">
+        {{ booking.id }} ({{ booking.startTime | date:'shortTime' }} - {{ booking.endTime | date:'shortTime' }})
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,150 @@
+:host {
+  display: block;
+}
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.price-filter-group {
+  display: flex;
+  justify-content: flex-start; // gom các item sang trái
+  gap: 35px; // hoặc 16px nếu muốn sát hơn
+  margin-bottom: 24px;
+  flex-wrap: wrap; // để responsive tự động xuống dòng
+
+  .price-filter-item {
+    width: 500px; // ❗ Cố định chiều rộng cho mỗi slider
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    ngx-price-range-slider {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+
+    .price-filter-item {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+  }
+}
+
+
+/* Các phần tùy chỉnh giao diện bảng và nút */
+::ng-deep ng2-smart-table tbody tr.selected {
+  background-color: nb-theme(menu-color-hover) !important;
+  color: #FFFFFF;
+}
+::ng-deep ng2-smart-table tbody tr.selected div,
+::ng-deep ng2-smart-table tbody tr.selected a {
+  color: #000000 !important;
+}
+::ng-deep ng2-smart-table a.ng2-smart-sort-link {
+  color: nb-theme(menu-color) !important;
+}
+::ng-deep button[nbButton] {
+  background-color: var(--menu-color) !important;
+  border-color: var(--menu-color) !important;
+  color: #fff !important;
+
+  nb-icon {
+    color: #fff !important;
+    margin-right: 4px;
+  }
+
+  &:hover {
+    box-shadow: 0 0 10px var(--menu-color), 0 0 20px var(--menu-color);
+    opacity: 0.95;
+  }
+}
+
+::ng-deep button[nbButton]:disabled {
+  background-color: #ccc !important;
+  border-color: #ccc !important;
+  color: #666 !important;
+  opacity: 0.6 !important;
+  pointer-events: none !important;
+
+  nb-icon {
+    color: #999 !important;
+  }
+
+  &:hover {
+    box-shadow: none !important;
+    opacity: 0.6 !important;
+  }
+}
+::ng-deep .ng2-smart-page-item.page-item.active .ng2-smart-page-link {
+  background-color: nb-theme(menu-color) !important;
+  font-weight: bold;
+  color: #fff !important;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.view-toggle-group {
+  display: inline-flex;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+
+  button[nbButton] {
+    border-radius: 0;
+    padding: 6px 14px;
+    background-color: #fff !important;
+    color: #555 !important;
+    border: none !important;
+
+    nb-icon {
+      font-size: 18px;
+      color: #555 !important;
+    }
+
+    &.active-view {
+      background-color: #673ab7 !important;
+      color: #fff !important;
+
+      nb-icon {
+        color: #fff !important;
+      }
+    }
+  }
+
+  button:first-child {
+    border-right: 1px solid #ccc;
+  }
+}
+
+
+
+
+button:first-child {
+  border-right: 1px solid #ccc;
+}
+
+.d-flex.gap-2 {
+  gap: 10px;
+}
+.header-button{
+  margin-right: 10px;
+}
+
+::ng-deep .header-button {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: 0.2s ease-in-out;
+}
+

@@ -1,0 +1,65 @@
+<nb-card>
+  <nb-card-header>Chọn số lượng khách cho phòng "{{ roomTypeName }}"</nb-card-header>
+
+  <nb-card-body>
+    <div class="row" style="gap: 1rem;">
+      <div class="col" style="flex: 1;">
+        <label>Người lớn:</label>
+        <input
+          nbInput
+          fullWidth
+          type="number"
+          [(ngModel)]="adults"
+          [min]="1"
+          [max]="adults + (mPeople - totalGuests)"
+        />
+      </div>
+
+      <div class="col" style="flex: 1;">
+        <label>Trẻ em (6-11 tuổi):</label>
+        <input
+          nbInput
+          fullWidth
+          type="number"
+          [(ngModel)]="children"
+          [min]="0"
+          [max]="children + (mPeople - totalGuests)"
+        />
+      </div>
+
+      <div class="col" style="flex: 1;">
+        <label>Em bé (&lt;5 tuổi):</label>
+        <input
+          nbInput
+          fullWidth
+          type="number"
+          [(ngModel)]="babies"
+          [min]="0"
+          [max]="baby"
+        />
+      </div>
+    </div>
+
+    <div class="mt-2" *ngIf="totalGuests >= mPeople">
+      <p class="text-danger">Đã đạt đến sức chứa tối đa {{ mPeople }} người lớn và trẻ em!</p>
+    </div>
+
+    <div class="mt-4">
+      <p><strong>Giá gốc:</strong> {{ listedPrice | number: '1.0-0' }}₫</p>
+      <p *ngIf="extraAdultFee > 0">
+        <strong>Phụ phí người lớn:</strong> {{ extraAdultFee | number: '1.0-0' }}₫
+      </p>
+      <p *ngIf="extraChildFee > 0">
+        <strong>Phụ phí trẻ em:</strong> {{ extraChildFee | number: '1.0-0' }}₫
+      </p>
+      <p class="mt-2">
+        <strong>Tổng phí mỗi đêm:</strong> {{ totalFee | number: '1.0-0' }}₫
+      </p>
+    </div>
+  </nb-card-body>
+
+  <nb-card-footer class="d-flex justify-content-end" style="gap: 0.75rem;">
+    <button nbButton class="custom-red-button" (click)="cancel()">Hủy</button>
+    <button nbButton status="primary" (click)="submit()">Xác nhận</button>
+  </nb-card-footer>
+</nb-card>

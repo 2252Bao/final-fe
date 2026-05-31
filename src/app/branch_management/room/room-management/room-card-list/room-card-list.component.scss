@@ -1,0 +1,235 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+  gap: 32px;
+  max-width: 100%;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+  }
+
+  .filter-group-left,
+  .filter-group-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  .filter-group-right {
+    margin-left: 50px;
+  }
+
+  .filter-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+
+    label {
+      font-weight: bold;
+      margin-bottom: 28px;
+    }
+
+    nb-select {
+      width: 180px;
+    }
+
+    ngx-price-range-slider {
+      width: 340px;
+      max-width: 100%;
+    }
+  }
+}
+
+.floor-section {
+  margin-bottom: 24px;
+}
+
+.floor-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.room-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.room-card {
+  background: #f4f4f4;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  width: 260px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-right: 20px;
+  &.selected {
+    border: 5px solid var(--menu-color) !important;
+    transform: scale(1.02);
+    box-shadow: 0 0 12px var(--menu-color) !important;
+  }
+}
+
+.room-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+
+  button {
+    flex: 1;
+    font-size: 12px;
+  }
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+
+  span:first-child {
+    font-size: 15px;
+    font-weight: 700; // ✅ loại phòng đậm hơn
+    color: #333;
+  }
+
+  span:last-child {
+    font-size: 17px;
+    font-weight: bold;
+    color: #000;
+  }
+}
+
+.remaining-time {
+  color: #ff9800;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.price {
+  font-size: 15px;
+  margin-top: 6px; // ✅ lùi phần giá xuống dưới header
+  line-height: 1.5;
+
+  .price-hour {
+    color: #1e88e5;
+  }
+
+  .price-day {
+    color: #fb8c00;
+  }
+}
+
+.status {
+  color: #fff;
+  padding: 6px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  margin-top: auto; // luôn ở dưới cùng
+}
+.price {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  margin-top: 6px;
+  line-height: 1.5;
+
+  .price-original {
+    .text-original {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 14px;
+    }
+  }
+  .price-change {
+    font-size: 15px;
+    font-weight: bold;
+    color: red;
+  }
+  .price-listed {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .text-listed {
+      font-weight: bold;
+      color: #fb8c00;
+    }
+
+    
+
+    .discount {
+      color: #4caf50;
+    }
+
+    .increase {
+      color: #f44336;
+    }
+  }
+}
+.room-info {
+  font-size: 13px;
+  margin-top: 6px;
+  line-height: 1.4;
+  color: #333;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  margin-top: 6px;
+  line-height: 1.5;
+
+  .price-original {
+    .text-original {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .price-change {
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+    .discount {
+      color: #4caf50;
+    }
+
+    .increase {
+      color: #f44336;
+    }
+  }
+
+  .price-listed {
+    .text-listed {
+      font-weight: bold;
+      color: #fb8c00;
+    }
+  }
+}

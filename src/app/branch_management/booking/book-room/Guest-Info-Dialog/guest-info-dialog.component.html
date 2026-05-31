@@ -1,0 +1,122 @@
+<nb-card style="max-width: 2000px; margin: auto;">
+  <nb-card-header>Thông tin người ở - {{ room.roomName }}</nb-card-header>
+  <nb-card-body>
+    <div class="row">
+      <!-- Bên trái: Form nhập -->
+      <div class="col-md-6 guest-form">
+        <h5 class="mb-3">Nhập thông tin người ở</h5>
+
+        <label>Họ và tên *</label>
+        <input nbInput fullWidth [(ngModel)]="name" class="mb-1" [class.invalid-input]="showValidation && !name" />
+        <div *ngIf="showValidation && !name" class="error-msg">Bắt buộc nhập họ và tên</div>
+
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span>Giới tính:</span>
+          <nb-radio-group [(ngModel)]="gender" name="gender" class="d-flex gap-4">
+            <nb-radio value="Nam">Nam</nb-radio>
+            <nb-radio value="Nữ">Nữ</nb-radio>
+          </nb-radio-group>
+        </div>
+
+        <label>Ngày sinh *</label>
+        <input nbInput type="date" fullWidth [(ngModel)]="birthday" class="mb-1" [class.invalid-input]="showValidation && !birthday" />
+        <div *ngIf="showValidation && !birthday" class="error-msg">Bắt buộc nhập ngày sinh</div>
+
+        <label>Quốc tịch *</label>
+        <input nbInput fullWidth [(ngModel)]="nationality" class="mb-1" [class.invalid-input]="showValidation && !nationality" />
+        <div *ngIf="showValidation && !nationality" class="error-msg">Bắt buộc nhập quốc tịch</div>
+
+        <label>Địa chỉ *</label>
+        <input nbInput fullWidth [(ngModel)]="address" class="mb-1" [class.invalid-input]="showValidation && !address" />
+        <div *ngIf="showValidation && !address" class="error-msg">Bắt buộc nhập địa chỉ</div>
+
+        <label>Loại giấy tờ *</label>
+        <input nbInput fullWidth [(ngModel)]="documentType" class="mb-1" [class.invalid-input]="showValidation && !documentType" />
+        <div *ngIf="showValidation && !documentType" class="error-msg">Bắt buộc nhập loại giấy tờ</div>
+
+        <label>Số giấy tờ *</label>
+        <input nbInput fullWidth [(ngModel)]="documentNumber" (keyup)="checkDuplicateDocument()"
+               class="mb-1" [class.invalid-input]="showValidation && !documentNumber" />
+        <div *ngIf="showValidation && !documentNumber" class="error-msg">Bắt buộc nhập số giấy tờ</div>
+
+        <label>Lý do lưu trú *</label>
+        <input nbInput fullWidth [(ngModel)]="stayReason" class="mb-1" [class.invalid-input]="showValidation && !stayReason" />
+        <div *ngIf="showValidation && !stayReason" class="error-msg">Bắt buộc nhập lý do</div>
+
+        <label>Ghi chú</label>
+        <textarea nbInput fullWidth rows="2" [(ngModel)]="note" class="mb-2"></textarea>
+
+        <div class="form-group mt-3">
+          <label>Ảnh giấy tờ *</label>
+          <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
+            <button nbButton size="small" status="info" (click)="fileInput.click()">
+              <nb-icon icon="image"></nb-icon> Tải ảnh
+            </button>
+            <button nbButton size="small" status="warning" (click)="runOcr()" [disabled]="imagePreviews.length === 0 || isRunningOcr">
+              <nb-spinner *ngIf="isRunningOcr" size="tiny"></nb-spinner> OCR ảnh CCCD
+            </button>
+          </div>
+
+          <div class="image-list d-flex gap-2 flex-wrap">
+            <div class="image-box position-relative" *ngFor="let img of imagePreviews; let i = index">
+              <img [src]="img" (click)="openImage(i)" width="100" height="70" style="object-fit: cover;" />
+              <button nbButton size="tiny" status="danger" class="position-absolute top-0 end-0" (click)="removeImage(i)">X</button>
+            </div>
+            <input type="file" #fileInput (change)="onImageSelected($event)" accept="image/*" hidden multiple />
+          </div>
+
+          <div *ngIf="showValidation && imagePreviews.length === 0" class="error-msg mt-1">
+            Bắt buộc tải ít nhất 1 ảnh giấy tờ
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <button nbButton status="success" [disabled]="isEditing" (click)="onAddGuest()" class="me-2">THÊM VÀO DANH SÁCH</button>
+          <button nbButton status="warning" [disabled]="!isEditing" (click)="onUpdateGuest()">CẬP NHẬT NGƯỜI Ở</button>
+        </div>
+      </div>
+
+      <!-- Bên phải: Camera nhận diện -->
+      <div class="col-md-6">
+        <div class="face-camera-wrapper text-center mt-2">
+          <label class="d-block mb-2">Camera khuôn mặt</label>
+          <div class="video-wrapper position-relative d-inline-block">
+            <video #videoElement width="480" height="320" autoplay muted></video>
+            <canvas #canvasElement width="480" height="320" style="position: absolute; top: 0; left: 0;"></canvas>
+          </div>
+
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <button nbButton status="success" (click)="saveMyFace()" [disabled]="isSavingFace">
+              <nb-spinner *ngIf="isSavingFace" size="tiny"></nb-spinner> 📸 Lưu khuôn mặt
+            </button>
+          </div>
+
+          <div *ngIf="result" class="mt-2">👉 Kết quả: <strong>{{ result }}</strong></div>
+
+          <div class="text-center mt-3" *ngIf="capturedFaceImage">
+            <label class="d-block">Ảnh khuôn mặt đã lưu:</label>
+            <img [src]="capturedFaceImage" width="140" height="140" style="object-fit: cover; border-radius: 8px; border: 1px solid #ccc;" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <h5>Danh sách người ở</h5>
+      <ng2-smart-table
+        [settings]="settings"
+        [source]="guests"
+        (userRowSelect)="onSelectGuest($event)">
+      </ng2-smart-table>
+
+      <div class="mt-2">
+        <button nbButton status="danger" [disabled]="!selectedGuest" (click)="onDeleteGuest()">XÓA NGƯỜI</button>
+      </div>
+    </div>
+  </nb-card-body>
+
+  <nb-card-footer class="d-flex justify-content-end gap-3 mt-3">
+    <button nbButton status="primary" (click)="onSave()">LƯU</button>
+    <button nbButton status="danger" (click)="onCancel()">HỦY</button>
+  </nb-card-footer>
+</nb-card>

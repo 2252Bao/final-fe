@@ -1,0 +1,157 @@
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between align-items-center">
+    <span>Danh sách phòng</span>
+
+    <div class="d-flex align-items-center gap-2">
+      <button
+        [disabled]="!hasSelectedRoom"
+        class="header-button"
+        nbButton
+        size="small"
+        status="primary"
+        (click)="viewRoomDetail()">
+        <nb-icon icon="eye-outline"></nb-icon> Chi tiết phòng
+      </button>
+
+      <button
+        *ngIf="!isApprovalPage"
+        [disabled]="!hasSelectedRoom"
+        class="header-button"
+        nbButton
+        size="small"
+        status="info"
+        (click)="viewBookingSchedule()">
+        <nb-icon icon="calendar-outline"></nb-icon> Lịch đặt phòng
+      </button>
+
+      <button
+        *ngIf="!isAdminPage && !isApprovalPage"
+        [disabled]="!hasSelectedRoom || selectedRoom?.roomStatus !== 'Chưa gửi duyệt' "
+        class="header-button"
+        nbButton
+        size="small"
+        status="success"
+        (click)="updateRoomStatus('Chờ duyệt')">
+        <nb-icon icon="paper-plane-outline"></nb-icon> Gửi duyệt
+      </button>
+<button
+  *ngIf="!isAdminPage && !isApprovalPage"
+  [disabled]="!hasSelectedRoom"
+  class="header-button"
+  nbButton
+  size="small"
+  [status]="selectedRoom?.active ? 'danger' : 'success'"
+  (click)="toggleRoomActive()">
+  <nb-icon [icon]="selectedRoom?.active ? 'power-outline' : 'flash-outline'"></nb-icon>
+  {{ selectedRoom?.active ? 'Ngừng hoạt động' : 'Kích hoạt' }}
+</button>
+      <button
+        *ngIf="!isAdminPage && !isApprovalPage"
+        [disabled]="!hasSelectedRoom || ['Chờ duyệt', 'Chưa gửi duyệt', 'Không duyệt'].includes(selectedRoom?.roomStatus)"
+        class="header-button"
+        nbButton
+        size="small"
+        status="danger"
+        (click)="updateRoomStatus(selectedRoom?.roomStatus === 'Đang sửa chữa' ? 'Trống' : 'Đang sửa chữa')">
+        <nb-icon icon="tool-outline"></nb-icon>
+        {{ selectedRoom?.roomStatus === 'Đang sửa chữa' ? 'Sửa chữa xong' : 'Sửa chữa' }}
+      </button>
+
+      <button
+        *ngIf="!isAdminPage && !isApprovalPage"
+        [disabled]="!hasSelectedRoom || ['Chờ duyệt', 'Chưa gửi duyệt', 'Không duyệt'].includes(selectedRoom?.roomStatus)"
+        class="header-button"
+        nbButton
+        size="small"
+        status="warning"
+        (click)="updateRoomStatus(selectedRoom?.roomStatus === 'Đang dọn dẹp' ? 'Trống' : 'Đang dọn dẹp')">
+        <nb-icon icon="broom-outline"></nb-icon>
+        {{ selectedRoom?.roomStatus === 'Đang dọn dẹp' ? 'Dọn dẹp xong' : 'Dọn dẹp' }}
+      </button>
+
+      <button
+        *ngIf="!isAdminPage && !isApprovalPage"
+        class="header-button"
+        nbButton
+        size="small"
+        status="warning"
+        (click)="saveRooms()">
+        <nb-icon icon="save-outline"></nb-icon> Lưu thay đổi
+      </button>
+
+      <button
+        *ngIf="isApprovalPage"
+        [disabled]="!hasSelectedRoom || selectedRoom?.roomStatus !== 'Chờ duyệt'"
+        class="header-button"
+        nbButton
+        size="small"
+        status="success"
+        (click)="updateRoomStatus('Đã duyệt')">
+        <nb-icon icon="checkmark-circle-2-outline"></nb-icon> Duyệt
+      </button>
+
+      <button
+        *ngIf="isApprovalPage"
+        [disabled]="!hasSelectedRoom || selectedRoom?.roomStatus !== 'Chờ duyệt'"
+        class="header-button"
+        nbButton
+        size="small"
+        status="danger"
+        (click)="updateRoomStatus('Không duyệt')">
+        <nb-icon icon="close-circle-outline"></nb-icon> Không duyệt
+      </button>
+
+      <!-- ✅ Toggle View Mode -->
+      <nb-toggle [(checked)]="isCardView" status="primary">
+        {{ isCardView ? 'Chế độ thẻ' : 'Chế độ bảng' }}
+      </nb-toggle>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng-container *ngIf="isCardView">
+<ngx-room-card-list
+  [rooms]="rooms"
+  [selectedRoomCode]="selectedRoom?.roomCode"
+  (roomSelected)="onRoomSelected($event)">
+</ngx-room-card-list>
+
+    </ng-container>
+
+    <ng-container *ngIf="!isCardView">
+      <div class="col-md-12" style="overflow-x: scroll;">
+        <div class="smart-table-container" style="width: 2300px;">
+          <ng2-smart-table
+            [settings]="settings"
+            [source]="source"
+            (userRowSelect)="onRoomSelect($event)"
+            (createConfirm)="onCreateConfirm($event)"
+            (editConfirm)="onEditConfirm($event)">
+          </ng2-smart-table>
+        </div>
+      </div>
+
+      <!-- <div class="d-flex align-items-center justify-content-between mt-4 flex-wrap gap-2">
+        <div>Tổng số phòng: {{ totalItems }}</div>
+        <div class="d-flex align-items-center gap-2">
+          <nb-select [(selected)]="pageSize" (selectedChange)="onChangePerPage($event)" size="small">
+            <nb-option [value]="5">5</nb-option>
+            <nb-option [value]="10">10</nb-option>
+            <nb-option [value]="15">15</nb-option>
+            <nb-option [value]="20">20</nb-option>
+            <nb-option [value]="50">50</nb-option>
+          </nb-select>
+          <span>dòng/trang</span>
+
+          <nb-select [(selected)]="currentPage" (selectedChange)="onChangePage($event)" size="small">
+            <nb-option *ngFor="let page of pageList" [value]="page">{{ page }}</nb-option>
+          </nb-select>
+          <span>trên tổng số {{ totalPages }} trang</span>
+
+          <button nbButton size="small" (click)="prevPage()" [disabled]="currentPage === 1">‹ Trước</button>
+          <button nbButton size="small" (click)="nextPage()" [disabled]="currentPage === totalPages">Sau ›</button>
+        </div>
+      </div> -->
+    </ng-container>
+  </nb-card-body>
+</nb-card>

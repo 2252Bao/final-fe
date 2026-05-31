@@ -1,0 +1,32 @@
+::ng-deep .ng-dropdown-panel {
+  background-color: white; /* Màu nền trắng */
+}
+
+::ng-deep .ng-dropdown-panel .ng-option {
+  padding: 10px;          /* Tăng khoảng cách các item */
+  line-height: 1.5;       /* Dãn dòng */
+}
+
+::ng-deep .ng-dropdown-panel .ng-option:hover {
+  background-color: #f0f0f0; /* Màu nền hover */
+}
+
+::ng-deep .ng-dropdown-panel .ng-option-selected {
+  background-color: #e0e0e0; /* Màu nền item được chọn */
+}
+:host ::ng-deep .ng-dropdown-panel {
+  background-color: white;
+}
+
+:host ::ng-deep .ng-dropdown-panel .ng-option {
+  padding: 10px;
+  line-height: 1.5;
+}
+
+:host ::ng-deep .ng-dropdown-panel .ng-option:hover {
+  background-color: #f0f0f0;
+}
+
+:host ::ng-deep .ng-dropdown-panel .ng-option-selected {
+  background-color: #e0e0e0;
+}

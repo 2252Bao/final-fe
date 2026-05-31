@@ -1,0 +1,31 @@
+<div class="login-container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+  <nb-card class="login-card" style="width: 420px;">
+    <nb-card-header>
+      <div class="font-weight-bold" style="font-size: 18px;">Đăng ký tài khoản</div>
+    </nb-card-header>
+
+    <nb-card-body *ngIf="!showVerification">
+      <input nbInput fullWidth placeholder="Tên đầy đủ" [(ngModel)]="name" class="mb-2" />
+      <input nbInput fullWidth placeholder="Email" [(ngModel)]="email" type="email" class="mb-2" />
+      <input nbInput fullWidth placeholder="Mật khẩu" [(ngModel)]="password" type="password" class="mb-2" />
+      <input nbInput fullWidth placeholder="Xác nhận mật khẩu" [(ngModel)]="confirmPassword" type="password" class="mb-3" />
+
+      <button nbButton status="success" fullWidth (click)="register()" [disabled]="isLoading">
+        {{ isLoading ? 'Đang đăng ký...' : 'Đăng ký' }}
+      </button>
+
+      <div class="text-center mt-2">
+        <a routerLink="/auth/login" style="font-size: 14px;">🔙 Đã có tài khoản? Đăng nhập</a>
+      </div>
+    </nb-card-body>
+
+    <!-- Giao diện xác thực -->
+    <nb-card-body *ngIf="showVerification">
+      <p style="font-size: 14px;">Mã xác thực đã được gửi tới email: <b>{{ email }}</b></p>
+      <input nbInput fullWidth placeholder="Nhập mã xác thực" [(ngModel)]="verificationCode" class="mb-3" />
+      <button nbButton status="info" fullWidth (click)="verify()" [disabled]="isLoading">
+        {{ isLoading ? 'Đang xác thực...' : 'Xác nhận' }}
+      </button>
+    </nb-card-body>
+  </nb-card>
+</div>

@@ -1,0 +1,27 @@
+<nb-card>
+    <nb-card-header class="d-flex justify-content-between align-items-center">
+      <span>Danh sách đặt phòng</span>
+      <div class="d-flex" style="gap: 12px;">
+        <button nbButton status="primary" (click)="onCreateBooking()">
+          <nb-icon icon="plus-outline"></nb-icon> ĐẶT PHÒNG
+        </button>
+    
+        <button nbButton status="info" [disabled]="!selectedBooking" (click)="onEditBooking()">
+          <nb-icon icon="edit-outline"></nb-icon> CHỈNH SỬA ĐƠN ĐẶT PHÒNG
+        </button>
+      </div>
+    </nb-card-header>
+  
+    <nb-card-body class="custom-table">
+      <div class="col-md-12" style="overflow-x: auto;">
+        <div class="smart-table-container" style="width: 2300px;">
+          <ng2-smart-table
+            [settings]="settings"
+            [source]="source"
+            (userRowSelect)="onSelectBooking($event)">
+          </ng2-smart-table>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+  

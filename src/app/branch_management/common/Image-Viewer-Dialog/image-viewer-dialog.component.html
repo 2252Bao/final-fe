@@ -1,0 +1,17 @@
+<div class="viewer-backdrop" (click)="close()">
+    <div class="viewer-container" (click)="$event.stopPropagation()">
+      <img
+        [src]="currentImage"
+        [style.transform]="'rotate(' + rotation + 'deg) scale(' + zoom + ')'"
+      />
+  
+      <div class="controls">
+        <button nbButton size="small" (click)="prevImage()">⬅</button>
+        <button nbButton size="small" (click)="rotate()">Xoay</button>
+        <button nbButton size="small" (click)="zoomIn()">Phóng to</button>
+        <button nbButton size="small" (click)="zoomOut()">Thu nhỏ</button>
+        <button nbButton size="small" (click)="nextImage()">➡</button>
+        <button nbButton size="small" status="danger" (click)="close()">Đóng</button>
+      </div>
+    </div>
+  </div>

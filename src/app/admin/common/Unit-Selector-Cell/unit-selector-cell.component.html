@@ -1,0 +1,12 @@
+<ng-select
+  [items]="unitOptions"
+  bindLabel="title"
+  bindValue="value"
+  [(ngModel)]="selected"
+  [searchable]="true"
+  [clearable]="false"
+  placeholder="Chọn đơn vị"
+  [virtualScroll]="true"
+  [dropdownPosition]="'bottom'"
+  (change)="onSelectedChange($event)">
+</ng-select>

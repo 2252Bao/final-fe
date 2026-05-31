@@ -1,0 +1,253 @@
+<nb-card style="min-width: 2300px;">
+    <nb-card-header class="header-wrapper" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
+      <!-- Tiêu đề -->
+      <div style="font-size: 22px; font-weight: bold;">Chi tiết hóa đơn</div>
+  
+      <!-- Nhóm nút -->
+      <div class="d-flex justify-content-between w-100" style="margin-top: 8px;">
+        <!-- <div class="d-flex gap-2">
+          <button nbButton status="primary" (click)="goBack()">⬅️ Quay lại</button>
+        </div> -->
+        <div class="d-flex gap-2">
+          <button nbButton status="info" (click)="exportInvoice()"  [disabled]="paymentStatus !== 'Đã thanh toán' " >🧾 Xuất hóa đơn</button>
+         <button
+  nbButton
+  status="success"
+  (click)="payInvoice()"
+  [disabled]="paymentStatus === 'Đã thanh toán' || !hasCheckout" 
+  style="margin-left: 10px;"
+>
+  💵 Thanh toán
+</button>
+
+
+        </div>
+      </div>
+    </nb-card-header>
+  
+    <nb-card-body>
+  
+      <!-- Thông tin hóa đơn -->
+      <div class="booking-grid mb-6" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+        <div class="field-wrapper">
+          <label>Mã hóa đơn</label>
+          <input nbInput fullWidth [value]="invoiceCode" readonly style="font-weight: 500;">
+        </div>
+        <div class="field-wrapper">
+          <label>Chủ hóa đơn</label>
+          <input nbInput fullWidth [value]="invoiceOwner" readonly style="font-weight: 500;">
+        </div>
+          <div class="field-wrapper">
+          <label>Chi nhánh</label>
+          <input nbInput fullWidth [value]="invoiceBranch" readonly style="font-weight: 500;">
+        </div>
+<div class="field-wrapper">
+  <label>Ngày hóa đơn</label>
+  <input nbInput fullWidth [value]="invoiceDate?.slice(0, 10)" readonly style="font-weight: 500;">
+</div>
+<div class="field-wrapper">
+  <label>Ngày đặt phòng</label>
+  <input nbInput fullWidth [value]="bookingDate?.slice(0, 10)" readonly style="font-weight: 500;">
+</div>
+<div class="field-wrapper">
+  <label>Ngày trả phòng</label>
+  <input nbInput fullWidth [value]="checkoutDate?.slice(0, 10)" readonly style="font-weight: 500;">
+</div>
+        <div class="field-wrapper">
+          <label>Tổng số ngày ở</label>
+          <input nbInput fullWidth [value]="totalStayDays" readonly style="font-weight: 500;">
+        </div>
+        <div class="field-wrapper">
+          <label>Trạng thái hóa đơn</label>
+          <input nbInput fullWidth [value]="invoiceStatus" readonly style="font-weight: 500;">
+        </div>
+        <div class="field-wrapper">
+          <label>Trạng thái thanh toán</label>
+          <input nbInput fullWidth [value]="paymentStatus" readonly style="font-weight: 500;">
+        </div>
+      </div>
+  
+      <!-- Danh sách phòng -->
+      <nb-card size="small" class="mb-5">
+        <nb-card-header>Danh sách phòng</nb-card-header>
+        <nb-card-body>
+          <div style="overflow-x: auto;">
+            <div style="width: 2300px;">
+              <ng2-smart-table
+                [settings]="bookingRoomSettings"
+                [source]="bookingRoomSource">
+              </ng2-smart-table>
+            </div>
+          </div>
+  
+          <div class="text-end mt-3" style="font-weight: bold; color: red;">
+            TỔNG TIỀN PHÒNG: {{ totalRoomFee | number }} đ
+          </div>
+        </nb-card-body>
+      </nb-card>
+  
+      <!-- Dịch vụ đã dùng -->
+      <nb-card size="small" class="mb-5">
+        <nb-card-header>Dịch vụ đã dùng</nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table
+            [settings]="bookedServiceSettings"
+            [source]="bookedServiceData">
+          </ng2-smart-table>
+  
+          <div class="text-end mt-3" style="font-weight: bold; color: red;">
+            TỔNG TIỀN DỊCH VỤ: {{ totalServiceFee | number }} đ
+          </div>
+        </nb-card-body>
+      </nb-card>
+  
+      <!-- Hàng hóa đã dùng -->
+      <nb-card size="small" class="mb-5">
+        <nb-card-header>Hàng hóa đã dùng</nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table
+            [settings]="bookedGoodsSettings"
+            [source]="bookedGoodsData">
+          </ng2-smart-table>
+  
+          <div class="text-end mt-3" style="font-weight: bold; color: red;">
+            TỔNG TIỀN HÀNG HÓA: {{ totalGoodsFee | number }} đ
+          </div>
+        </nb-card-body>
+      </nb-card>
+  
+      <!-- Đền bù tài sản -->
+      <nb-card size="small" class="mb-5">
+        <nb-card-header>Đền bù tài sản</nb-card-header>
+        <nb-card-body>
+          <ng2-smart-table
+            [settings]="compensationSettings"
+            [source]="compensationListData">
+          </ng2-smart-table>
+  
+          <div class="text-end mt-3" style="font-weight: bold; color: red;">
+            TỔNG TIỀN ĐỀN BÙ: {{ totalCompensationFee | number }} đ
+          </div>
+        </nb-card-body>
+      </nb-card>
+  
+      <!-- Tổng tiền hóa đơn -->
+      <div class="text-end mt-5" style="font-size: 24px; font-weight: bold; color: red;">
+        TỔNG TIỀN HÓA ĐƠN: {{ getTotalInvoiceAmount() | number }} đ
+      </div>
+  
+    </nb-card-body>
+  </nb-card>
+  
+<!-- 👇 Gắn trực tiếp template ref và ẩn bằng cách dời ra ngoài màn hình -->
+<div [hidden]="false">
+<div #invoiceContent class="invoice-print">
+  <h2 style="text-align: center; color: #0d47a1;">PHOTEL</h2>
+
+  <p><strong>Chi nhánh:</strong> {{ invoiceBranch }}</p>
+  <p><strong>Mã hóa đơn:</strong> {{ invoiceCode }}</p>
+  <p><strong>Ngày:</strong> {{ invoiceDate | date:'dd/MM/yyyy' }}</p>
+  <p><strong>Khách hàng:</strong> {{ invoiceOwner }}</p>
+  <p><strong>Tổng tiền:</strong> {{ getTotalInvoiceAmount() | number }} đ</p>
+
+  <!-- Phòng đã đặt -->
+  <ng-container *ngIf="bookingRooms?.length">
+    <h3 style="margin-top: 30px;">Phòng đã đặt</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+      <thead style="background-color: #e3f2fd;">
+        <tr>
+          <th style="padding: 8px; border: 1px solid #ccc;">Mã</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Phòng</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Loại</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Số đêm</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of bookingRooms">
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ r.bookingCode }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ r.roomName }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ r.roomType }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ r.totalStayDays }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ r.finalTotalRoomAmount | number }} đ</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <!-- Dịch vụ đã dùng -->
+  <ng-container *ngIf="bookedServiceList?.length">
+    <h3>Dịch vụ đã dùng</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+      <thead style="background-color: #fff3e0;">
+        <tr>
+          <th style="padding: 8px; border: 1px solid #ccc;">Mã</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Dịch vụ</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Thời lượng</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Giá</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of bookedServiceList">
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ s.bookingCode }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ s.name }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ s.duration }} phút</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ s.price | number }} đ</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <!-- Hàng hóa đã dùng -->
+  <ng-container *ngIf="bookedGoodsList?.length">
+    <h3>Hàng hóa đã dùng</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+      <thead style="background-color: #f1f8e9;">
+        <tr>
+          <th style="padding: 8px; border: 1px solid #ccc;">Mã</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Hàng hóa</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">SL</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">ĐVT</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Giá</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let g of bookedGoodsList">
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ g.bookingCode }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ g.name }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ g.stock }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ g.unit }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ g.price | number }} đ</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <!-- Đền bù tài sản -->
+  <ng-container *ngIf="compensationList?.length">
+    <h3>Đền bù tài sản</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+      <thead style="background-color: #fce4ec;">
+        <tr>
+          <th style="padding: 8px; border: 1px solid #ccc;">Mã</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Tài sản</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Hư hại</th>
+          <th style="padding: 8px; border: 1px solid #ccc;">Tiền đền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of compensationList">
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ d.bookingCode }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ d.name }}</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ d.damagePercent }} %</td>
+          <td style="padding: 8px; border: 1px solid #ccc;">{{ d.compensationAmount | number }} đ</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <p style="margin-top: 30px; text-align: right; font-size: 18px;"><strong>Tổng tiền hóa đơn:</strong> {{ getTotalInvoiceAmount() | number }} đ</p>
+  <p style="text-align: center; margin-top: 40px; font-style: italic; color: #333;">Cảm ơn quý khách đã sử dụng dịch vụ của <strong>PHOTEL</strong>!</p>
+</div>
+</div>
+  
